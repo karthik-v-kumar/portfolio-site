@@ -9,18 +9,21 @@ summary: >-
   used by 17 product teams.
 role: Product Manager. I owned it from proof of concept through scale and the handoff to the business.
 timeframe: 2024–2026
-tags: [Generative AI, RAG, Agentic AI, Proof of concept to scale, Medical Affairs]
+meta: Led at work, 2024–2026
 
-metricsLabel: Impact
 metrics:
   - value: 477+
-    label: Active users
+    label: active users
+    note: across 17 product teams
   - value: 5x
-    label: Questions per month
+    label: questions asked per month
+    note: from 400 to more than 2,000
   - value: +75%
-    label: Monthly active users
+    label: monthly active users
+    note: first half to second half of 2025
   - value: '8.4'
-    label: Hours saved per user per month
+    label: hours saved per user per month
+    note: about one working day
 
 why:
   - >-
@@ -90,7 +93,6 @@ helps:
     text: Compare trends across periods to see what’s changing and why.
   - name: The organization
     text: One shared platform for every product team instead of separate tools for each brand.
-helpsNote: 68% of users report faster or more confident decisions.
 
 drove:
   - name: Turned around weak early adoption.
@@ -116,30 +118,31 @@ drove:
       I redesigned and standardized onboarding. Cycle time fell by about 50% and
       throughput doubled.
 
-resultsTitle: Results
-resultsCols: [Metric, Result]
+resultsTitle: Other results
+resultsCols: [Measure, Result]
 results:
-  - [Active users, 477+]
-  - [Product teams onboarded, '17']
-  - [Questions asked per month, '400 → 2,000+ (5x)']
-  - [Monthly active users, '+75% (H1 to H2 2025)']
-  - [Time saved, About 8.4 hours per user per month]
-  - [Users reporting faster or more confident decisions, 68%]
+  - [Users who say their decisions are faster or more confident, 68%]
   - [Net Promoter Score, '23']
-  - [Onboarding cycle time for new product teams, About 50% shorter]
-  - [Onboarding throughput, 2x (H2 vs. H1 2025)]
-
-skills: [Generative AI, Retrieval-augmented generation (RAG), Agentic workflows, Metadata architecture, Product discovery, OKRs, Agile, Stakeholder alignment]
+  - [Time to onboard a new product team, About 50% shorter]
+  - [Product teams onboarded in the same period, '2x, second half vs. first half of 2025']
 
 card:
-  blurb: >-
-    Took an AI insights platform from proof of concept to 477+ active users and 5x
-    engagement, giving medical teams hours back every month.
-  tags: [Generative AI, RAG, Medical Affairs]
+  claim: >-
+    I took an AI platform from proof of concept to 477+ active users across 17
+    product teams. Medical teams ask questions in plain language and get answers
+    drawn from 8 data sources.
+  compare:
+    title: Questions asked per month grew 5x
+    rows:
+      - { label: Before, value: '400', size: 400 }
+      - { label: After, value: '2,000+', size: 2000 }
+  facts:
+    - { value: 8.4 hours, label: saved per user per month }
+    - { value: 68%, label: of users say their decisions are faster or more confident }
+    - { value: About 50%, label: less time to onboard a product team }
 seo:
   title: AI Medical Insights Platform | Karthik Kumar
   description: >-
     How I scaled an AI platform that unifies 8 data sources for medical teams:
     477+ active users, 5x engagement, 8.4 hours saved per user each month.
-next: drug-advancement-decisions
 ---

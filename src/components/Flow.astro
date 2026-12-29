@@ -8,7 +8,6 @@ interface Step {
   agent?: { name: string; text: string };
 }
 interface Props {
-  number: string;
   flow: {
     alt: string;
     caption: string;
@@ -16,20 +15,19 @@ interface Props {
     loop?: { from: number; to: number; short: string; label: string };
   };
 }
-const { number, flow } = Astro.props;
+const { flow } = Astro.props;
 const { loop } = flow;
 const hasAgents = flow.steps.some((s) => s.agent);
 ---
 
-<figure class="plate">
-  <div class="plate__frame">
+<figure class="shot">
+  <div class="shot__frame">
     <div class="flow" role="img" aria-label={flow.alt}>
       <div class="flow__grid">
         <ol class="flow__steps">
           {
-            flow.steps.map((s, i) => (
+            flow.steps.map((s) => (
               <li class:list={['flow__step', s.agent && 'flow__step--agent']}>
-                <span class="flow__n">{String(i + 1).padStart(2, '0')}</span>
                 <span class="flow__label">{s.label}</span>
                 {s.items.length > 0 && (
                   <ul class="flow__items">
@@ -78,8 +76,5 @@ const hasAgents = flow.steps.some((s) => s.agent);
       }
     </div>
   </div>
-  <figcaption class="plate__caption">
-    <span class="idx">Fig. {number}</span>
-    <span>{flow.caption}</span>
-  </figcaption>
+  <figcaption>{flow.caption}</figcaption>
 </figure>

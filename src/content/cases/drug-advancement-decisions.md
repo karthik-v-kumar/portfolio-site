@@ -11,18 +11,19 @@ role: >-
   Product Manager. I defined the problem, the success criteria and the phased
   plan, and led the 12-week proof of concept.
 timeframe: '2026'
-tags: [Agentic AI, Multi-agent design, Drug development, Proof of concept]
+meta: Led at work, 2026. Proof of concept
 
-metricsLabel: Success criteria
+metricsLabel: Targets for the proof of concept
 metrics:
-  - value: <1.6
-    label: Target review cycles per case, from a baseline of about 2.3
-  - value: 70%+
-    label: Target accuracy predicting reviewer issues
-  - value: '2'
-    label: AI agents
-  - value: 12 wk
-    label: Proof of concept
+  - value: Below 1.6
+    label: review cycles per case
+    note: from about 2.3
+  - value: 70% or higher
+    label: accuracy predicting the issues reviewers raise
+    note: confirmed by committee members
+  - value: Above 20
+    label: Net Promoter Score
+    note: from the teams using it
 
 why:
   - >-
@@ -48,7 +49,7 @@ built:
   - name: Readiness agent
     text: >-
       Shows teams what a strong advancement case needs, including the evidence,
-      analyses and structure reviewers expect. Before anything goes to the
+      analysis and structure reviewers expect. Before anything goes to the
       committee, it checks the submitted data for thoroughness and compares the
       full submission against a checklist we developed, so every component of
       the drug candidate’s business case profile is present. New teams get up to
@@ -122,24 +123,24 @@ drove:
       Decision committee members reviewed the issues the agents flagged and
       confirmed whether they were real. That measured accuracy, not just usage.
 
-resultsTitle: Success criteria (proof of concept)
-resultsCols: [Measure, Target]
-results:
-  - [Review cycles per case, Below 1.6 (baseline about 2.3)]
-  - [Accuracy predicting issues the committee raises, 70% or higher]
-  - [User Net Promoter Score, Above 20]
-
-skills: [Agentic AI, Multi-agent design, Generative AI, Drug development, Proof of concept, Stage-gate delivery, OKRs, Stakeholder alignment]
 
 card:
-  blurb: >-
-    Designed a two-agent AI proof of concept to cut review cycles on post-Phase
-    1 go/no-go decisions.
-  tags: [Agentic AI, Drug development, POC]
+  claim: >-
+    I designed two AI agents to help teams decide sooner whether a drug candidate
+    should move past Phase 1, and led the 12-week proof of concept.
+  agents:
+    - name: Readiness agent
+      text: Checks that a case is complete before it goes to reviewers.
+    - name: Review simulation agent
+      text: Tests the draft against the questions reviewers are likely to raise.
+  compare:
+    title: Review cycles per case
+    rows:
+      - { label: Baseline, value: About 2.3, size: 2.3 }
+      - { label: Target, value: Below 1.6, size: 1.6, planned: true }
 seo:
   title: AI Agents for Drug Advancement Decisions | Karthik Kumar
   description: >-
     How I designed AI agents that help drug teams build stronger post-Phase 1
     cases, targeting fewer review cycles and faster go/no-go decisions.
-next: ai-medical-insights
 ---

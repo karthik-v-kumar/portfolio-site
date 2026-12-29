@@ -1,0 +1,31 @@
+---
+// Bars drawn to one scale, longest first set to full width. A planned value is
+// outlined and labeled, so a target never reads as a result.
+interface Props {
+  title: string;
+  rows: { label: string; value: string; size: number; planned: boolean }[];
+}
+const { title, rows } = Astro.props;
+const max = Math.max(...rows.map((r) => r.size));
+---
+
+<div class="bars">
+  <p class="bars__title">{title}</p>
+  <dl>
+    {
+      rows.map((r) => (
+        <div class="bars__row">
+          <dt>{r.label}</dt>
+          <dd>
+            <span
+              class:list={['bars__bar', { 'bars__bar--planned': r.planned }]}
+              style={`width:${((r.size / max) * 100).toFixed(1)}%`}
+              aria-hidden="true"
+            />
+            <span class="bars__value">{r.value}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

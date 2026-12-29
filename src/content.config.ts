@@ -9,50 +9,63 @@ const figure = (image: any) =>
     src: image(),
     alt: z.string(),
     caption: z.string(),
+    // A capture of the same screen at phone width, shown on narrow screens.
+    phone: image().optional(),
   });
 
 const named = z.object({ name: z.string(), text: z.string() });
+const link = z.object({ label: z.string(), href: z.string().url() });
 
-// Projects written up in the five-part blurb (brief §5.2).
+// Which heading a project sits under on the home page.
+const group = z.enum(['health', 'own']);
+
+// Two bars drawn to the same scale. "planned" marks a target, not a result.
+const compare = z.object({
+  title: z.string(),
+  rows: z.array(
+    z.object({ label: z.string(), value: z.string(), size: z.number(), planned: z.boolean().default(false) }),
+  ),
+});
+
 const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: ({ image }) =>
     z.object({
       order: z.number(),
+      group,
+      // lead: full width. split: image beside text. half: text and a diagram,
+      // two to a row. phone: a phone screenshot, two to a row.
+      size: z.enum(['lead', 'split', 'half', 'phone']),
       title: z.string(),
-      tier: z.enum(['flagship', 'index']),
-      status: z.string(),
-      chips: z.array(z.string()),
-      whatItIs: z.string(),
+      meta: z.string(),
+      claim: z.string(),
+      links: z.array(link).default([]),
+      image: figure(image).optional(),
+      // Shown on the home page instead of `image`, where another screen says more.
+      cardImage: figure(image).optional(),
+      points: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),
       problem: z.string(),
       howItWorks: z.array(z.string()),
-      // A closing line shown with the status, such as an invitation to talk.
+      // A closing line, such as an invitation to talk.
       note: z.string().optional(),
-      statusLine: z.array(z.string()),
-      links: z.array(z.object({ label: z.string(), value: z.string(), href: z.string().url().optional() })),
-      // Employer work carries no figures (brief §6).
-      cardFigure: figure(image).optional(),
-      pageFigure: figure(image).optional(),
+      detail: z
+        .object({
+          title: z.string(),
+          lede: z.string(),
+          items: z.array(named),
+          note: z.string(),
+          shot: figure(image),
+        })
+        .optional(),
       // A redrawn layout sketch, used where a screenshot is not allowed.
       sketch: z.object({ alt: z.string(), caption: z.string() }).optional(),
-      // A walkthrough of what the product does, one feature at a time.
       featuresTitle: z.string().optional(),
-      featuresNote: z.string().optional(),
-      features: z
-        .array(
-          z.object({
-            name: z.string(),
-            text: z.string(),
-            figure: z.object({ src: image(), alt: z.string() }).optional(),
-            // a small line illustration, for features shown without a screenshot
-            art: z.enum(['score', 'chart', 'sentiment', 'calendar', 'economy', 'chain', 'builder', 'trades', 'glossary', 'agent', 'list', 'bars', 'flow', 'card', 'map', 'inbox', 'doc', 'sync', 'timeline', 'levels']).optional(),
-          }),
-        )
-        .optional(),
+      features: z.array(named).default([]),
+      shots: z.array(figure(image)).default([]),
     }),
 });
 
-// Employer case studies, in the structure of the case-study brief.
+// Employer case studies. No screenshots, no employer name.
 const cases = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/cases' }),
   schema: z.object({
@@ -61,9 +74,11 @@ const cases = defineCollection({
     summary: z.string(),
     role: z.string(),
     timeframe: z.string(),
-    tags: z.array(z.string()),
-    metricsLabel: z.string(),
-    metrics: z.array(z.object({ value: z.string(), label: z.string() })),
+    meta: z.string(),
+    // Set when the numbers are targets, so they never read as results.
+    metricsLabel: z.string().optional(),
+    // Every number carries what it is compared with.
+    metrics: z.array(z.object({ value: z.string(), label: z.string(), note: z.string() })),
     why: z.array(z.string()),
     builtIntro: z.string(),
     built: z.array(named),
@@ -75,7 +90,7 @@ const cases = defineCollection({
           label: z.string(),
           items: z.array(z.string()),
           // An AI agent that works at this step; drawn highlighted.
-          agent: z.object({ name: z.string(), text: z.string() }).optional(),
+          agent: named.optional(),
         }),
       ),
       // A dashed arrow from a later step back to an earlier one (1-based).
@@ -84,15 +99,17 @@ const cases = defineCollection({
         .optional(),
     }),
     helps: z.array(named),
-    helpsNote: z.string().optional(),
     drove: z.array(named),
-    resultsTitle: z.string(),
-    resultsCols: z.tuple([z.string(), z.string()]),
-    results: z.array(z.tuple([z.string(), z.string()])),
-    skills: z.array(z.string()),
-    card: z.object({ blurb: z.string(), tags: z.array(z.string()) }),
+    resultsTitle: z.string().optional(),
+    resultsCols: z.tuple([z.string(), z.string()]).optional(),
+    results: z.array(z.tuple([z.string(), z.string()])).default([]),
+    card: z.object({
+      claim: z.string(),
+      agents: z.array(named).default([]),
+      compare,
+      facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    }),
     seo: z.object({ title: z.string(), description: z.string().max(160) }),
-    next: z.string(),
   }),
 });
 
@@ -102,36 +119,26 @@ const site = defineCollection({
     name: z.string(),
     positioning: z.string(),
     line: z.string(),
-    proof: z.array(z.object({ label: z.string(), slug: z.string().optional() })),
-    cta: z.object({
-      work: z.string(),
-      conversation: z.string(),
-      conversationHref: z.string().optional(),
+    proof: z.array(z.object({ fact: z.string(), text: z.string(), slug: z.string() })),
+    cta: z.object({ work: z.string(), profile: z.string(), linkedin: z.string() }),
+    links: z.object({ linkedin: z.string().url(), github: z.string().url() }),
+    groups: z.object({
+      health: z.object({ title: z.string(), lede: z.string() }),
+      own: z.object({ title: z.string(), lede: z.string() }),
     }),
-    links: z.array(z.object({ label: z.string(), href: z.string().url() })),
-    more: z.array(
-      z.object({
-        order: z.number(),
-        title: z.string(),
-        line: z.string(),
-        chips: z.array(z.string()),
-        href: z.string().url().optional(),
-      }),
-    ),
     build: z.object({
       lede: z.string(),
-      steps: z.array(named),
-      guardrailsLabel: z.string(),
-      guardrails: z.array(z.string()),
-      artifactsLabel: z.string(),
-      artifacts: z.array(z.object({ label: z.string(), href: z.string().url() })),
+      steps: z.array(named.extend({ link: link.optional() })),
+      rulesTitle: z.string(),
+      rules: z.array(z.string()),
     }),
     career: z.array(
       z.object({
         role: z.string(),
         company: z.string(),
-        dates: z.string().optional(),
-        line: z.string().optional(),
+        dates: z.string(),
+        line: z.string(),
+        href: z.string().url().optional(),
       }),
     ),
     education: z.string(),
