@@ -1,7 +1,7 @@
 ---
 # Facts from the private repo's README and docs/muse.md. Screenshots are of a
 # local copy with a made-up trip.
-order: 7
+order: 8
 group: own
 size: phone
 title: Trip Hub

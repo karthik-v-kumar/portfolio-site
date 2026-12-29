@@ -1,7 +1,7 @@
 ---
 # Facts from the private repo's README, design/build-brief.md and docs/muse.md.
 # The screenshot is a starter recipe in a local copy.
-order: 8
+order: 9
 group: own
 size: phone
 title: Our Kitchen

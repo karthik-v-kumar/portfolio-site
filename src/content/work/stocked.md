@@ -2,7 +2,7 @@
 # Facts from the public repo's README and AGENT_API.md
 # (karthik-v-kumar/household-tracking). Screenshots are of a local copy with
 # made-up items.
-order: 9
+order: 10
 group: own
 size: phone
 title: Stocked

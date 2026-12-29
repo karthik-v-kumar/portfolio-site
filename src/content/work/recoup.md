@@ -2,7 +2,7 @@
 # Facts from the private repo's README and BACKLOG.md. The screenshot is a fresh
 # local wallet with one card from the built-in list; no personal data. Signing
 # in to sync is left out while its database is paused (Notion, Dec 26, 2026).
-order: 10
+order: 11
 group: own
 size: phone
 title: Recoup
