@@ -1,12 +1,13 @@
 ---
 # Copy from Karthik's case-study brief (Nov 10, 2026), as written. Vendor names
-# and the employer name are left off this page.
+# and the employer name are left off this page. Karthik corrected the reach to
+# 15+ brands on Dec 29, 2026 (the brief said 17 product teams).
 order: 2
 title: AI Medical Insights Platform
 summary: >-
   An AI platform that turns 8 separate data sources, from clinical trials and
   publications to field medical notes, into insights medical teams can act on,
-  used by 17 product teams.
+  used across 15+ brands.
 role: Product Manager. I owned it from proof of concept through scale and the handoff to the business.
 timeframe: 2024–2026
 meta: Led at work, 2024–2026
@@ -14,7 +15,7 @@ meta: Led at work, 2024–2026
 metrics:
   - value: 477+
     label: active users
-    note: across 17 product teams
+    note: across 15+ brands
   - value: 5x
     label: questions asked per month
     note: from 400 to more than 2,000
@@ -128,8 +129,8 @@ results:
 
 card:
   claim: >-
-    I took an AI platform from proof of concept to 477+ active users across 17
-    product teams. Medical teams ask questions in plain language and get answers
+    I took an AI platform from proof of concept to 477+ active users across
+    15+ brands. Medical teams ask questions in plain language and get answers
     drawn from 8 data sources.
   compare:
     title: Questions asked per month grew 5x
