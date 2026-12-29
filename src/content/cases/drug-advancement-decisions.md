@@ -11,18 +11,19 @@ role: >-
   Product Manager. I defined the problem, the success criteria and the phased
   plan, and led the 12-week proof of concept.
 timeframe: '2026'
-tags: [Agentic AI, Multi-agent design, Drug development, Proof of concept]
+meta: Led at work, 2026. Proof of concept
 
-metricsLabel: Success criteria
+metricsLabel: Targets for the proof of concept
 metrics:
-  - value: <1.6
-    label: Target review cycles per case, from a baseline of about 2.3
-  - value: 70%+
-    label: Target accuracy predicting reviewer issues
-  - value: '2'
-    label: AI agents
-  - value: 12 wk
-    label: Proof of concept
+  - value: Below 1.6
+    label: review cycles per case
+    note: from about 2.3
+  - value: 70% or higher
+    label: accuracy predicting the issues reviewers raise
+    note: confirmed by committee members
+  - value: Above 20
+    label: Net Promoter Score
+    note: from the teams using it
 
 why:
   - >-
@@ -33,11 +34,11 @@ why:
     landscape, commercial potential, and the cost and risk of the next phase.
   - >-
     Getting the call right, and making it quickly, matters. Advancing a weak
-    candidate ties up resources that could go to stronger ones. Slow decisions
+    drug candidate ties up resources that could go to stronger ones. Slow decisions
     delay promising therapies on their way to patients.
   - >-
-    The bottleneck was the analysis loop. Teams preparing a candidate’s case
-    averaged about 2.3 review cycles before a decision, because reviewers kept
+    The bottleneck was the analysis loop. Teams preparing a drug candidate’s
+    case averaged about 2.3 review cycles before a decision, because reviewers kept
     finding gaps that sent the case back. Each cycle added time to the decision
     and pulled teams away from the science.
 
@@ -48,10 +49,10 @@ built:
   - name: Readiness agent
     text: >-
       Shows teams what a strong advancement case needs, including the evidence,
-      analyses and structure reviewers expect. Before anything goes to the
+      analysis and structure reviewers expect. Before anything goes to the
       committee, it checks the submitted data for thoroughness and compares the
       full submission against a checklist we developed, so every component of
-      the candidate’s business case profile is present. New teams get up to
+      the drug candidate’s business case profile is present. New teams get up to
       speed faster and first submissions arrive complete.
   - name: Review simulation agent
     text: >-
@@ -60,32 +61,46 @@ built:
 
 flow:
   alt: >-
-    Flow diagram: Phase 1 data goes to the team building the case, guided and
-    checked by the Readiness agent; the Review simulation agent stress-tests it;
-    the decision committee then advances the candidate to Phase 2 or stops it.
-    A dashed rework loop runs from the committee back to the case.
-  caption: Where the two agents sit in the decision process.
+    Flow diagram: Phase 1 data goes to the team building the case, where the
+    Readiness agent guides it and checks it; the Review simulation agent then
+    stress-tests it; the decision committee advances the drug candidate to
+    Phase 2 or stops it. The two agent steps are highlighted. A dashed arrow
+    runs from the committee back to the team building the case: the rework
+    loop.
+  caption: Where the two agents sit in the decision process, and the rework loop they are meant to cut.
   steps:
     - label: Phase 1 data
       items: []
     - label: Team builds the case
-      items: [Readiness agent guides it and checks it against the completeness checklist]
+      items: []
+      agent:
+        name: Readiness agent
+        text: Guides the case and checks it against the completeness checklist.
     - label: Stress test
-      items: [Review simulation agent]
+      items: []
+      agent:
+        name: Review simulation agent
+        text: Tests the draft against the questions the committee is likely to raise.
     - label: Decision committee
       items: []
     - label: Decision
       items: [Advance to Phase 2, or stop]
-  loop: Rework loop, from the committee back to the case. That loop is what this project shrinks.
+  loop:
+    from: 4
+    to: 2
+    short: Rework loop
+    label: >-
+      Rework loop. Reviewers find gaps and send the case back to the team,
+      about 2.3 times per case today. The two agents are meant to cut it.
 
 helps:
   - name: Program teams
-    text: Fewer rework cycles and more time on the analysis that moves a candidate forward.
+    text: Fewer rework cycles and more time on the analysis that moves a drug candidate forward.
   - name: Decision-makers
     text: Cases arrive complete and already stress-tested, so reviews focus on the decision itself.
   - name: The pipeline
     text: >-
-      Faster, better-informed calls on which candidates advance, so resources
+      Faster, better-informed calls on which drug candidates advance, so resources
       reach the most promising ones sooner.
 
 drove:
@@ -108,24 +123,24 @@ drove:
       Decision committee members reviewed the issues the agents flagged and
       confirmed whether they were real. That measured accuracy, not just usage.
 
-resultsTitle: Success criteria (proof of concept)
-resultsCols: [Measure, Target]
-results:
-  - [Review cycles per case, Below 1.6 (baseline about 2.3)]
-  - [Accuracy predicting issues the committee raises, 70% or higher]
-  - [User Net Promoter Score, Above 20]
-
-skills: [Agentic AI, Multi-agent design, Generative AI, Drug development, Proof of concept, Stage-gate delivery, OKRs, Stakeholder alignment]
 
 card:
-  blurb: >-
-    Designed a two-agent AI proof of concept to cut review cycles on post-Phase
-    1 go/no-go decisions.
-  tags: [Agentic AI, Drug development, POC]
+  claim: >-
+    I designed two AI agents to help teams decide sooner whether a drug candidate
+    should move past Phase 1, and led the 12-week proof of concept.
+  agents:
+    - name: Readiness agent
+      text: Checks that a case is complete before it goes to reviewers.
+    - name: Review simulation agent
+      text: Tests the draft against the questions reviewers are likely to raise.
+  compare:
+    title: Review cycles per case
+    rows:
+      - { label: Baseline, value: About 2.3, size: 2.3 }
+      - { label: Target, value: Below 1.6, size: 1.6, planned: true }
 seo:
   title: AI Agents for Drug Advancement Decisions | Karthik Kumar
   description: >-
     How I designed AI agents that help drug teams build stronger post-Phase 1
     cases, targeting fewer review cycles and faster go/no-go decisions.
-next: ai-medical-insights
 ---

@@ -2,17 +2,16 @@
 // A redrawn sketch of the product's layout. Built from Karthik's written
 // description only: every shape is a placeholder and no real data appears.
 interface Props {
-  number: string;
   caption: string;
   alt: string;
 }
-const { number, caption, alt } = Astro.props;
+const { caption, alt } = Astro.props;
 const lines = [3, 2, 3];
 const kpis = ['Challenges open', 'New challenges this month', 'Recurring issues', 'Sites'];
 ---
 
-<figure class="plate">
-  <div class="plate__frame">
+<figure class="shot">
+  <div class="shot__frame">
     <div class="sketch" role="img" aria-label={alt}>
       <div class="sketch__bar">
         <span class="sketch__tag">View by</span>
@@ -82,8 +81,5 @@ const kpis = ['Challenges open', 'New challenges this month', 'Recurring issues'
       </div>
     </div>
   </div>
-  <figcaption class="plate__caption">
-    <span class="idx">Fig. {number}</span>
-    <span>{caption}</span>
-  </figcaption>
+  <figcaption>{caption}</figcaption>
 </figure>

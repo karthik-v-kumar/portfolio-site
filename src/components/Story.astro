@@ -1,0 +1,24 @@
+---
+// The two sections every project page has: the problem, then how it works.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  w: CollectionEntry<'work'>['data'];
+}
+const { w } = Astro.props;
+---
+
+<div class="story">
+  <section class="part">
+    <h2>The problem</h2>
+    <div class="prose"><p>{w.problem}</p></div>
+  </section>
+
+  <section class="part">
+    <h2>How {w.sketch ? 'it worked' : 'it works'}</h2>
+    <div class="prose">
+      {w.howItWorks.map((para) => <p>{para}</p>)}
+      {w.note && <p>{w.note}</p>}
+    </div>
+  </section>
+</div>

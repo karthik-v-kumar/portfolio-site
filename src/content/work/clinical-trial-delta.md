@@ -1,108 +1,114 @@
 ---
-# Facts from BUILD_BRIEF.md §9 and the public repo's README. Wording revised
-# for plain language. Superseded by CONTENT.md when it exists.
+# Facts from Karthik's portfolio brief of Dec 28, 2026, and the public repo.
+# Counts change every day: give a date with any exact figure.
 order: 1
+group: health
+size: lead
 title: Clinical Trial Delta
-tier: flagship
-status: Public repo
-chips:
-  - Public repo
-  - Daily data pipeline
-  - AI output tested
+meta: Live, with public code
 
-whatItIs: >-
-  A daily tracker for clinical trials in GLP‑1/obesity, type 2 diabetes, and
-  cholesterol. It shows what changed in each trial’s public record: status,
-  enrollment, endpoints, and sites.
+claim: >-
+  Version history for the clinical trial registry. Every day it compares more
+  than 6,000 obesity, diabetes, and cholesterol trials with the day before and
+  lists what changed, with AI summaries checked against the official record.
+links:
+  - label: Open the live site
+    href: https://clinical-trial-delta-delta.vercel.app
+  - label: View the code
+    href: https://github.com/karthik-v-kumar/clinical-trial-delta
+
+image:
+  src: ../../assets/work/clinical-trial-delta-home.webp
+  phone: ../../assets/work/clinical-trial-delta-home-phone.webp
+  alt: >-
+    Clinical Trial Delta home page, titled Version history for the clinical
+    trial registry. A chart from Nov 16 to Dec 28, 2026 draws every change to a
+    trial as one mark, colored by condition.
+  caption: Each mark is one change to one trial. Data from Dec 28, 2026.
+
 problem: >-
-  ClinicalTrials.gov shows a trial’s current record. When a sponsor changes the
-  status, the enrollment number, or an endpoint, the page shows the new value,
-  and you would have to remember the old one to notice.
+  ClinicalTrials.gov shows how a record changed one study at a time, on that
+  study’s Record History tab. To see what changed across a whole condition, you
+  would have to open every study. A smaller enrollment target, a later finish
+  date, or a new primary endpoint is easy to miss.
 howItWorks:
   - >-
-    Every day the pipeline saves a copy of the registry record for each tracked
-    trial and compares it with the previous day’s copy. Each difference becomes
-    a dated change event, such as a status change, an enrollment change, or a
-    site added.
+    One job runs every day. It copies the registry records for three areas,
+    GLP-1 and obesity, type 2 diabetes, and cholesterol, and compares each
+    record with the previous day’s copy. Every difference becomes a dated entry.
+    Tracking started on Nov 9, 2026, and by Dec 28 it had recorded 886 changes.
   - >-
-    Trial pages also carry a short AI-written summary of the record, and those
-    summaries are tested. 30 hand-written test cases and a set of automatic
-    checks run on every data refresh. A summary that fails a check is not
-    published. When a model provider is set up, a second AI model also scores
-    each summary for accuracy and clarity.
-featuresTitle: What it does
+    Each day’s data is saved in the public code repository, so anyone can check
+    a change the site reports.
+  - >-
+    The website itself never calls an AI model. A trial search runs inside the
+    visitor’s browser, so their location and age are never sent or stored.
+
+detail:
+  title: How the AI is checked
+  lede: AI writes the trial summaries. Code decides which ones are published.
+  items:
+    - name: Facts are checked in code
+      text: >-
+        The AI returns the phase, sponsor, enrollment, and status as separate
+        fields, and code compares all four with the registry record. A summary
+        that fails is sent back once. If it fails again, it isn’t published.
+    - name: 30 hand-written test cases
+      text: >-
+        13 summaries, 9 eligibility checklists, and 8 questions the record can’t
+        answer, where the AI has to say so and invent nothing.
+    - name: A second AI model gives an opinion
+      text: >-
+        It scores the test answers for accuracy and clarity. The scores are
+        advice. They never decide what gets published.
+  note: >-
+    On Dec 28, 2026, all 4,185 published summaries passed the checks, and so did
+    30 of 30 test cases.
+  shot:
+    src: ../../assets/work/clinical-trial-delta-ai-checks.webp
+    phone: ../../assets/work/clinical-trial-delta-ai-checks-phone.webp
+    alt: >-
+      The AI checks page, titled 30 of 30 test cases pass, with 8 questions the
+      AI must decline, 13 trial summaries, and 9 eligibility checklists.
+    caption: The public AI checks page. Any case opens to show what the AI was given, what it wrote, and what was expected.
+
+featuresTitle: What people can do with it
 features:
-  - name: Collections
-    art: bars
+  - name: Find a trial
     text: >-
-      Three collections of trials: GLP-1 and obesity, type 2 diabetes, and
-      cholesterol. Each one shows its trials counted by phase and by status,
-      with a table of every trial.
-  - name: Change history
-    art: timeline
+      Patients and caregivers can search for trials near a city that are
+      recruiting or not yet open, by age, sex, drug, or sponsor.
+  - name: Follow a condition or a drug
     text: >-
-      Every change the pipeline detects is recorded with its date and type: a
-      new trial, a status change, an enrollment change, an endpoint change, a
-      site added or removed, a date change, or results posted.
-  - name: Trial pages
-    art: list
+      See every tracked trial for a condition, or for any of 27 drugs, with the change
+      history and where it is recruiting.
+  - name: Look up lab cut-offs
     text: >-
-      One page per trial with its record, its full change history, and a
-      checklist of who can and cannot take part, built from the trial’s
-      eligibility text.
-  - name: AI summaries
-    art: doc
+      A clinician view quotes limits such as HbA1c and BMI word for word from
+      each trial’s criteria, beside its design and nearest institutions.
+  - name: Read a trial in plain language
     text: >-
-      A short plain-language summary of each trial, written by an AI model from
-      the registry record only. The page tells readers to verify it on
-      ClinicalTrials.gov.
-  - name: How the AI is checked
-    art: score
+      Each trial has a page with an eligibility checklist and a link to the
+      official record. Medical terms are explained on tap.
+  - name: Prepare for an appointment
     text: >-
-      A public page reports the latest test run: every test case, what the AI
-      wrote, and the expected answer.
-  - name: Trials near a city
-    art: map
+      Print a trial’s key facts, with questions to ask the study team and space
+      for notes.
+  - name: Keep up with changes
     text: >-
-      A search for the cities where a collection’s trials are recruiting.
-  - name: Count check
-    art: sync
-    text: >-
-      Every run compares its trial counts with ClinicalTrials.gov’s own totals
-      for the same searches.
-  - name: Glossary
-    art: glossary
-    text: >-
-      A page that explains the terms used on the site.
-
-statusLine:
-  - Public repo
-  - Data pipeline, site, and AI checks built
-links:
-  - label: Status
-    value: Pipeline, site, and AI checks built
-  - label: Repo
-    value: karthik-v-kumar/clinical-trial-delta
-    href: https://github.com/karthik-v-kumar/clinical-trial-delta
-  - label: Data
-    value: Refreshed daily from ClinicalTrials.gov
-
-# Figures are screenshots of the real product, built locally from the public repo.
-# Captions say what the reader is looking at and where it came from.
-cardFigure:
-  src: ../../assets/work/clinical-trial-delta-collection.png
-  alt: >-
-    Clinical Trial Delta page for GLP-1 and obesity trials: 1,091 trials, 239
-    recruiting now, with charts of trials by phase and by status.
-  caption: >-
-    The GLP-1 and obesity page, listing every tracked trial in that group.
-    Screenshot from a local copy of the app, with registry data from Nov 9, 2026.
-pageFigure:
-  src: ../../assets/work/clinical-trial-delta-evals.png
-  alt: >-
-    Clinical Trial Delta page titled How the AI is checked: latest run Nov 9, 2026
-    with 30 cases, and the three kinds of automatic checks.
-  caption: >-
-    The page that reports how the AI summaries are tested. Screenshot from a
-    local copy of the app. Test run of Nov 9, 2026, 30 test cases.
+      Follow trials in your own browser, or subscribe to a feed of the latest
+      changes.
+shots:
+  - src: ../../assets/work/clinical-trial-delta-find.webp
+    phone: ../../assets/work/clinical-trial-delta-find-phone.webp
+    alt: >-
+      Find a trial near you, searching within 50 miles of San Diego: 31 trials
+      recruiting and 11 not open yet, shown as dots inside a 50-mile circle.
+    caption: Trial search, here for San Diego.
+  - src: ../../assets/work/clinical-trial-delta-condition.webp
+    phone: ../../assets/work/clinical-trial-delta-condition-phone.webp
+    alt: >-
+      The GLP-1 and obesity page. Each trial is one dot, grouped by phase: 260
+      recruiting now, 109 not open yet, 769 closed or finished.
+    caption: The GLP-1 and obesity page. Each dot is one trial.
 ---

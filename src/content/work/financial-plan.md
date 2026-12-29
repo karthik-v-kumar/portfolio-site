@@ -1,109 +1,92 @@
 ---
-# Facts from the public repo's README (karthik-v-kumar/financial-planner) and
-# BUILD_BRIEF.md §5.2. Screenshots are of the public demo, fictional data only.
-order: 5
+# Facts from the public repo's README (karthik-v-kumar/financial-planner), version
+# 1fa0e48. Screenshots are of the public demo, fictional data only.
+order: 6
+group: own
+size: split
 title: Financial Planning
-tier: flagship
-status: Live demo
-chips:
-  - Live demo
-  - Public repo
-  - Fictional demo data
+meta: Live demo, with public code
 
-whatItIs: >-
-  A household financial planning app. It covers income, the budget, taxes, card
-  benefits, and net worth, and a figure entered once is used everywhere it
-  matters.
-problem: >-
-  Planning a household’s money means keeping pay, the budget, and taxes in
-  step. When the same number is typed in more than one place, the copies drift
-  apart.
-howItWorks:
-  - >-
-    The tabs feed each other. Property tax entered on the spending plan is the
-    property tax used in the tax calculation. Change a salary and the tax tab,
-    dashboard, and spending plan all move.
-  - >-
-    The tax tab computes a full return and does not use a flat effective rate.
-    It finds the marginal rate by running the whole return again with $1,000
-    more income. Tax brackets and limits are stored as editable data, so a new
-    year’s figures are typed in without a new build.
-  - >-
-    The app is one HTML file with no build step. The public demo runs on
-    fictional data and saves only to the visitor’s browser. In the private copy
-    I use every day, I can ask an AI agent questions about my own plan.
-featuresTitle: What it does
-features:
-  - name: Dashboard
-    art: flow
-    text: >-
-      Shows net income, the savings rate, and the share of pay that goes to
-      fixed costs, with a bar showing where every dollar goes against target
-      ranges. A side panel ranks what needs attention and puts the most urgent
-      item in red.
-  - name: Income plan
-    art: list
-    text: >-
-      Builds each paycheck line by line: gross pay, 401k contribution,
-      deductions, tax, and take-home pay. Each person’s latest paystub is
-      entered once, and the rest of the app reads from it.
-  - name: Spending plan
-    art: bars
-    text: >-
-      Lays out the budget in order: fixed costs first, then investing, savings,
-      and what is left to spend freely. Each part is measured against a target
-      range.
-  - name: Tax planning
-    art: doc
-    text: >-
-      Estimates the year’s federal and California tax as a full return: income,
-      deductions, tax owed, and what has already been paid. It also estimates
-      the tax cost of selling an investment before you sell it.
-  - name: Card benefits
-    art: card
-    text: >-
-      Tracks the recurring credits on credit cards by month, quarter, and half
-      year. It marks the ones that closed unused and shows which expire soonest.
-  - name: Net worth
-    art: chart
-    text: >-
-      Records what the household owns and what it owes, and charts the total
-      over time.
-  - name: Year by year
-    art: timeline
-    text: >-
-      Everything that resets in January is kept per calendar year. A new year
-      opens from the previous year’s setup, and a closed year stays as a record.
-
-statusLine:
-  - Live demo
-  - Public repo
+claim: >-
+  A household financial planning app for income, the budget, taxes, card
+  benefits, and net worth. A figure entered once is used everywhere it matters.
 links:
-  - label: Status
-    value: Live demo
-  - label: Demo
-    value: financial-planner-publicdemo.vercel.app
+  - label: Open the demo
     href: https://financial-planner-publicdemo.vercel.app
-  - label: Repo
-    value: karthik-v-kumar/financial-planner
+  - label: View the code
     href: https://github.com/karthik-v-kumar/financial-planner
 
-cardFigure:
-  src: ../../assets/work/financial-plan-dashboard.png
+image:
+  src: ../../assets/work/financial-planning-dashboard.webp
+  phone: ../../assets/work/financial-planning-dashboard-phone.webp
   alt: >-
-    Financial Planning dashboard, marked Demo data: net income per month, savings
-    rate, fixed costs, a bar showing where every dollar goes, a net worth chart,
-    and a red panel flagging the most urgent item.
-  caption: >-
-    The dashboard of the public demo, which runs on fictional data. Screenshot
-    from a local copy, Nov 10, 2026.
-pageFigure:
-  src: ../../assets/work/financial-plan-tax.png
-  alt: >-
-    Financial Planning tax tab, marked Demo data: total tax, projected
-    refund, effective and marginal tax rates, deductions, and tables of gains,
-    dividends and interest.
-  caption: >-
-    The tax planning tab of the public demo, fictional data. Screenshot from a
-    local copy, Nov 10, 2026.
+    Financial Planning dashboard with fictional data: net income, savings rate,
+    a bar showing where every dollar goes, and a red panel saying seven card
+    credits worth $635 close in two days.
+  caption: The dashboard, in the public demo. All figures are fictional.
+
+problem: >-
+  Planning a household’s money means keeping pay, the budget, and taxes in step.
+  When the same number is typed in more than one place, the copies drift apart.
+howItWorks:
+  - >-
+    The tabs feed each other. Change a salary, and the tax tab, the dashboard,
+    and the spending plan all move. If two tabs disagree about a figure, the
+    dashboard says so.
+  - >-
+    The tax tab works out the full federal and California returns. To find what
+    the next dollar costs in tax, it runs the whole return again with $1,000
+    more income.
+  - >-
+    The app is one HTML file. The demo saves only to the visitor’s browser. In
+    the private copy I use every day, an AI agent can answer questions about my
+    plan and make limited edits, which are confirmed, logged, and reversible.
+
+featuresTitle: What it covers
+features:
+  - name: Dashboard
+    text: >-
+      Ranks everything that needs attention and puts the single most urgent item
+      in red, with the amount at stake.
+  - name: Cash flow
+    text: >-
+      Traces gross pay through taxes and deductions to each part of the budget.
+      Tap a band to follow it.
+  - name: Income
+    text: >-
+      Builds each paycheck line by line. A paystub is entered once, checked
+      against the salary on file, and read by the rest of the app.
+  - name: Spending
+    text: >-
+      Fixed costs first, then investing, savings, and what is left to spend,
+      each measured against a target range.
+  - name: Taxes
+    text: >-
+      A slider shows the tax cost of selling an investment before you sell it.
+      Property tax bills, donations, and quarterly payments each have a place.
+  - name: Card benefits
+    text: >-
+      Recurring credits by month, quarter, and half year, with what expires
+      soonest at the top.
+  - name: Net worth
+    text: >-
+      What the household owns and owes, with the date each balance was last
+      checked.
+  - name: Year by year
+    text: >-
+      Each year keeps its own record. Income, deductions, and tax sit side by
+      side across years.
+shots:
+  - src: ../../assets/work/financial-planning-cash-flow.webp
+    phone: ../../assets/work/financial-planning-cash-flow-phone.webp
+    alt: >-
+      Flow diagram with fictional data: monthly gross pay of $23,167 splitting
+      into take-home pay, 401k, and taxes, then into the parts of the budget.
+    caption: Where gross pay goes, from the paycheck to each part of the budget.
+  - src: ../../assets/work/financial-planning-tax.webp
+    phone: ../../assets/work/financial-planning-tax-phone.webp
+    alt: >-
+      Tax planning tab with fictional data: projected federal and California
+      refunds, and a slider showing the tax effect of selling an investment.
+    caption: The tax tab, with a slider for pricing a sale before you make it.
 ---
