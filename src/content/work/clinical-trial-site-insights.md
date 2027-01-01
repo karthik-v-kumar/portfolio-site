@@ -98,13 +98,13 @@ features:
       to the wider team.
 
 autonomy:
-  title: It watched, so teams didn't have to
+  title: It ran continuously
   paragraphs:
     - >-
-      The synthesis ran over millions of clinical notes continuously. New
+      The synthesis ran over millions of clinical notes continuously, so nobody
+      had to pull a report to find out what was happening at the sites. New
       challenges were flagged as they appeared, recurring ones were tracked over
       time, and next steps were recommended from what had worked at other sites.
-      It wasn't a report someone generated. It watched.
     - >-
       And when a team asked a follow-up, the chat panel answered with its
       sources cited — an agent interface with a citation rule, the same

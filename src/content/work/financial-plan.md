@@ -83,7 +83,7 @@ detail:
         test that keeps the API's figures matching the screen's. It became my
         standing rule: every app exposes its data and its computed results
         through its API, not just its screens.
-    - name: A paycheck isn't one number
+    - name: A paycheck is not one number
       text: >-
         The paystub model was rebuilt around rate segments after a single
         salary figure couldn't represent a raise that landed mid-year. In the

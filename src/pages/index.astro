@@ -221,7 +221,14 @@ const phone = work.filter((w) => w.data.size === 'phone');
         home.autonomy.blocks.map((b) => (
           <li>
             <h3>{b.name}</h3>
-            <p>{b.text}</p>
+            {b.text && <p>{b.text}</p>}
+            {b.bullets && (
+              <ul class="autonomy-list">
+                {b.bullets.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))
       }

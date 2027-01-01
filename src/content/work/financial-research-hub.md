@@ -179,9 +179,8 @@ autonomy:
       run it, and a missed run doesn't stay missed.
     - >-
       My AI agents read the same per-ticker data through the app's backend —
-      scores, valuations, catalysts — and brief me from it. The site is the
-      product and the data source at once: what I read in the morning is what
-      it computed overnight.
+      scores, valuations, catalysts — and brief me from it. The data they brief
+      me from in the morning is the data the pipeline computed overnight.
     - >-
       The demo linked above is a frozen snapshot with sample data. The live
       version updates every morning without me touching it.

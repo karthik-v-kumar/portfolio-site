@@ -71,13 +71,11 @@ autonomy:
         from the chart, update the research data, and check the grocery lists —
         the same numbers a person sees, through a door built for agents.
     - name: Agents act within rules
-      text: >-
-        Approval gates where a mistake costs something real: a Trip Hub plan
-        change waits for a person. Source checks where a wrong fact costs
-        trust: a Clinical Trial Delta summary is verified before it publishes.
-        Ground truth where a decision matters: committee members confirmed
-        whether the drug-advancement agents' flags were real. And public demos
-        that can never show my real data.
+      bullets:
+        - "Where a mistake costs something real, there is an approval gate: a Trip Hub plan change waits for a person."
+        - "Where a wrong fact costs trust, there is a source check: a Clinical Trial Delta summary is verified before it publishes."
+        - "Where a decision matters, there is ground truth: committee members confirmed whether the drug-advancement agents' flags were real."
+        - "Public demos can never show my real data."
 
 # Newest first.
 career:

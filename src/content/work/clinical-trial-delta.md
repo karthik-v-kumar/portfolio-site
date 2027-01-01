@@ -30,12 +30,12 @@ why:
   title: Why a change matters
   paragraphs:
     - >-
-      ClinicalTrials.gov shows a trial as it stands today. Sponsors can edit a
-      record at any time. ClinicalTrials.gov archives the earlier versions, but
-      it does not highlight what changed between them, so spotting an important
-      edit means comparing versions line by line yourself. I built Clinical
-      Trial Delta to run that comparison automatically and surface the edits
-      that matter. These are the edits worth surfacing:
+      ClinicalTrials.gov keeps the earlier versions of every trial record, on
+      each study's Record History tab, but it does not highlight what changed
+      between versions. To find a change, you open a study and compare the
+      versions yourself. Sponsors edit the registry quietly, and each kind of
+      edit means something, so this site makes the comparison every day across
+      more than 6,000 trials and lists what changed.
   table:
     columns: ["Change", "What it usually means"]
     rows:
@@ -68,10 +68,11 @@ why:
           before a company addresses them on an earnings call.
 
 problem: >-
-  ClinicalTrials.gov shows how a record changed one study at a time, on that
-  study’s Record History tab. To see what changed across a whole condition, you
-  would have to open every study. A smaller enrollment target, a later finish
-  date, or a new primary endpoint is easy to miss.
+  ClinicalTrials.gov keeps earlier versions of each record on the study's
+  Record History tab, but it does not highlight what changed between them. To
+  spot a change across a whole condition, you would have to open every study
+  and compare its versions yourself. A smaller enrollment target, a later
+  finish date, or a new primary endpoint is easy to miss.
 howItWorks:
   - >-
     One job runs every day. It copies the registry records for three areas,
