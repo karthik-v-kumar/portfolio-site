@@ -54,14 +54,34 @@ const full = '(min-width: 108rem) 100rem, 92vw';
       <section class="part part--wide">
         <h2>{w.detail.title}</h2>
         <div class="prose"><p>{w.detail.lede}</p></div>
-        <ol class="layers">
-          {w.detail.items.map((d) => (
-            <li>
-              <h3>{d.name}</h3>
-              <p>{d.text}</p>
-            </li>
-          ))}
-        </ol>
+        {w.detail.items && (
+          <ol class="layers">
+            {w.detail.items.map((d) => (
+              <li>
+                <h3>{d.name}</h3>
+                <p>{d.text}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+        {w.detail.table && (
+          <table class="results results--three">
+            <thead>
+              <tr>
+                {w.detail.table.columns.map((c) => <th scope="col">{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {w.detail.table.rows.map(([a, b, c]) => (
+                <tr>
+                  <th scope="row">{a}</th>
+                  <td>{b}</td>
+                  <td>{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         <p class="part__result">{w.detail.note}</p>
         <Figure figure={w.detail.shot} sizes={full} />
       </section>

@@ -908,6 +908,20 @@ a {
   padding-right: 0;
 }
 
+.results--three {
+  max-width: none;
+  margin-top: 1.5rem;
+}
+
+.results--three td {
+  width: auto;
+  padding-right: 1.5rem;
+}
+
+.results--three td:last-child {
+  padding-right: 0;
+}
+
 .results--meaning {
   margin-top: 2rem;
 }

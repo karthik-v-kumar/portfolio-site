@@ -38,8 +38,8 @@ why:
     - >-
       I do my own research, and I stopped trusting two things: tools that hand
       you a number with no way to see where it came from, and my own memory of
-      why I liked a stock three weeks earlier. A score I can't trace back to
-      its inputs is someone else's opinion with better formatting.
+      why I liked a stock three weeks earlier. If I can't trace a score back
+      to its inputs, I don't use it.
     - >-
       So the discipline lives here instead of in my head. What a stock may be
       worth, by several methods at once. Whether the setup is timely. And what
@@ -72,32 +72,16 @@ detail:
   title: What broke, and what it taught the build
   lede: >-
     Four failures from building this, and the rule each one left behind.
-  items:
-    - name: A run that wipes its own outputs is a failure
-      text: >-
-        An audit found that full runs had been silently zeroing the setup
-        scores for days. A data source timed out, and the pipeline reported
-        success anyway. The pipeline now has to prove its outputs survived a
-        run before the run counts as done.
-    - name: Fair value was quietly wrong
-      text: >-
-        The “trailing twelve months” cash flow behind most valuations turned
-        out to be 15 to 21 months of year-to-date figures stitched together.
-        Fixed at the source, in the data layer, not patched over in the display.
-    - name: New work that never reached the page
-      text: >-
-        New valuation methods shipped and ran fine, and never appeared on the
-        site, because the layer that writes the data only accepts an explicit
-        list of keys. The list is now part of the change: add an output, update
-        the list in the same pass.
-    - name: A stock split broke a share count
-      text: >-
-        One split flowed through as a wrong share count and distorted a
-        valuation. Caught in review and fixed in the data layer, where the
-        count is computed.
+  table:
+    columns: ["Failure", "What happened", "The rule it left"]
+    rows:
+      - ["A run that wipes its own outputs is a failure", "An audit found that full runs had been silently zeroing the setup scores for days. A data source timed out, and the pipeline reported success anyway.", "The pipeline now has to prove its outputs survived a run before the run counts as done."]
+      - ["Fair value was quietly wrong", "The “trailing twelve months” cash flow behind most valuations turned out to be 15 to 21 months of year-to-date figures stitched together.", "Fixed at the source, in the data layer, not patched over in the display."]
+      - ["New work that never reached the page", "New valuation methods shipped and ran fine, and never appeared on the site, because the layer that writes the data only accepts an explicit list of keys.", "The list is now part of the change: add an output, update the list in the same pass."]
+      - ["A stock split broke a share count", "One split flowed through as a wrong share count and distorted a valuation.", "Caught in review and fixed in the data layer, where the count is computed."]
   note: >-
-    The setup score grades itself, in public. The two-year test below says the
-    top score range barely beat the bottom — so the site tells visitors to use
+    The watchlist also shows a two-year test of the setup score itself. The top
+    score range barely beat the bottom range, so the site tells visitors to use
     the score as a checklist, not a ranking.
   shot:
     src: ../../assets/work/research-hub-backtest.webp

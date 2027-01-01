@@ -103,8 +103,8 @@ detail:
         answer, where the AI has to say so and invent nothing.
     - name: A second AI model gives an opinion
       text: >-
-        It scores the test answers for accuracy and clarity. The scores are
-        advice. They never decide what gets published.
+        It scores the test answers for accuracy and clarity; its scores are
+        advisory and never decide what gets published.
   note: >-
     On Dec 28, 2026, all 4,185 published summaries passed the checks, and so did
     30 of 30 test cases.

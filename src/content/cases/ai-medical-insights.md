@@ -63,8 +63,8 @@ built:
       working over checked, tagged data, in a regulated setting.
   - name: Contextual filtering
     text: >-
-      Users asked for a separate dashboard for each brand. What they needed was
-      faster access to relevant insights, so I built one platform with
+      Users asked for a separate dashboard for each brand; the underlying need
+      was faster access to relevant insights, so I built one platform with
       filtering instead of a tool per brand.
 
 flow:
@@ -132,8 +132,8 @@ card:
     I took an AI platform from proof of concept to 477+ active users across
     15+ brands. Medical teams ask questions in plain language and get answers
     drawn from 8 data sources. A physician conversation, a trial readout, and
-    a congress abstract only become an insight when they are in the same room —
-    that is why it is one platform, not one tool per brand.
+    a congress abstract only become an insight when they sit together. That is
+    why it is one platform, not one tool per brand.
   compare:
     title: Questions asked per month grew 5x
     rows:

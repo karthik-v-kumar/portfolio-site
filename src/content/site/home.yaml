@@ -62,8 +62,7 @@ autonomy:
         Clinical Trial Delta compares more than 6,000 trials every day and
         publishes only what passes its checks. The research hub's pipeline
         keeps its own schedule. The medical insights platform delivers its
-        digests on one. Software that needs its builder every day isn't
-        finished.
+        digests on one. None of them needs me to run it day to day.
     - name: Agents connect through APIs, not screens
       text: >-
         Every app exposes its data and its computed results through a backend

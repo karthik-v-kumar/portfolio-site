@@ -68,10 +68,11 @@ autonomy:
   title: An agent works here, within rules
   paragraphs:
     - >-
-      An agent can research a trip and propose changes to the plan — and its
-      changes wait in an inbox until someone on the trip approves them. Except
-      packing-list additions, which apply right away. The two tiers are the
-      design: auto-apply the trivial and reversible, gate the consequential.
+      An agent can research a trip and propose changes to the plan. Its changes
+      wait in an inbox until someone on the trip approves them, except
+      packing-list additions, which apply right away. The split is deliberate:
+      changes that are trivial and reversible apply on their own, and changes
+      that matter wait for a person.
     - >-
       The shared plan stays current for every traveler on the trip, with nobody
       playing coordinator.

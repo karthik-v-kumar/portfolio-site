@@ -66,7 +66,13 @@ const work = defineCollection({
         .object({
           title: z.string(),
           lede: z.string(),
-          items: z.array(named),
+          items: z.array(named).optional(),
+          table: z
+            .object({
+              columns: z.tuple([z.string(), z.string(), z.string()]),
+              rows: z.array(z.tuple([z.string(), z.string(), z.string()])),
+            })
+            .optional(),
           note: z.string(),
           shot: figure(image),
         })

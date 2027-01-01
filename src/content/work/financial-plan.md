@@ -81,8 +81,8 @@ detail:
         figures above all — lived only in the screen. An agent could read the
         inputs but not the answer. The tax engine moved server-side, with a
         test that keeps the API's figures matching the screen's. It became my
-        standing rule: every app exposes its data and its computed results
-        through its API, not just its screens.
+        standing rule for everything I build: an app's data and its computed
+        results both belong in its API, not only on its screens.
     - name: A paycheck is not one number
       text: >-
         The paystub model was rebuilt around rate segments after a single
@@ -96,8 +96,8 @@ detail:
         today, tomorrow, or in a number of days, in the words a person would
         use. Both were fixes someone had to notice first.
   note: >-
-    The panel below is the front door agents use. It is also the control room:
-    who has a key, what they may do, and what they have done.
+    The panel below is where agents connect. It also shows who has a key, what
+    each agent may do, and what they have done.
   shot:
     src: ../../assets/work/financial-planning-agent-api.webp
     phone: ../../assets/work/financial-planning-agent-api-phone.webp
@@ -186,6 +186,6 @@ autonomy:
       checked against the plan — through the API, under keys I issued, with
       every change listed where I can see it and undo it.
     - >-
-      My agent and I keep the same plan. It reads what I read, and everything
-      it changes, I can see and undo.
+      My agent and I keep the same plan: it reads what I read, and I can see
+      and undo everything it changes.
 ---

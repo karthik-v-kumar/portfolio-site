@@ -92,7 +92,7 @@ shots:
     caption: Funds, with one dot for each fund. Filings for the quarter that ended Sep 30, 2026.
 
 autonomy:
-  title: Machines read everything; people see the pattern
+  title: What the pipeline surfaces
   paragraphs:
     - >-
       The pipeline processes public filings as they are disclosed — insider
