@@ -15,6 +15,11 @@ const [scaled, ...otherCases] = cases;
 const half = work.filter((w) => w.data.size === 'half');
 const split = work.filter((w) => w.data.size === 'split');
 const phone = work.filter((w) => w.data.size === 'phone');
+// Reading order across both groups, for the numbers on the cards.
+const seq = [lead, scaled, ...half, ...otherCases, ...split, ...phone];
+const num = new Map(seq.map((e, i) => [e.id, String(i + 1).padStart(2, '0')]));
+// The two own projects with full case-study weight get featured cards.
+const featured = new Set(['financial-research-hub', 'financial-plan']);
 ---
 
 <Base>
@@ -48,14 +53,16 @@ const phone = work.filter((w) => w.data.size === 'phone');
     </div>
   </section>
 
-  <section class="group wrap" id="work" aria-labelledby="health-title">
+  <section class="group group--band band wrap" id="work" aria-labelledby="health-title">
     <header class="group__head">
+      <p class="eyebrow">Work</p>
       <h2 id="health-title">{home.groups.health.title}</h2>
       <p>{home.groups.health.lede}</p>
     </header>
 
     <article class="card card--lead">
       <div class="card__copy">
+        <p class="card__num" aria-hidden="true">{num.get(lead.id)}</p>
         <h3>{lead.data.title}</h3>
         <div>
           <p class="card__claim">{lead.data.claim}</p>
@@ -67,10 +74,21 @@ const phone = work.filter((w) => w.data.size === 'phone');
         </div>
       </div>
       <Figure figure={lead.data.image!} sizes="(min-width: 108rem) 100rem, 92vw" eager />
+      {lead.data.stats && (
+        <dl class="stats">
+          {lead.data.stats.map((s) => (
+            <div>
+              <dd class="stats__value">{s.value}</dd>
+              <dt class="stats__label">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      )}
     </article>
 
     <article class="card card--split">
       <div class="card__copy">
+        <p class="card__num" aria-hidden="true">{num.get(scaled.id)}</p>
         <h3>{scaled.data.title}</h3>
         <p class="card__claim">{scaled.data.card.claim}</p>
         <p class="card__meta">{scaled.data.meta}</p>
@@ -95,6 +113,7 @@ const phone = work.filter((w) => w.data.size === 'phone');
       {
         half.map((w) => (
           <article class="card card--half">
+            <p class="card__num" aria-hidden="true">{num.get(w.id)}</p>
             <h3>{w.data.title}</h3>
             <p class="card__claim">{w.data.claim}</p>
             <p class="card__meta">{w.data.meta}</p>
@@ -115,6 +134,7 @@ const phone = work.filter((w) => w.data.size === 'phone');
       {
         otherCases.map((c) => (
           <article class="card card--half">
+            <p class="card__num" aria-hidden="true">{num.get(c.id)}</p>
             <h3>{c.data.title}</h3>
             <p class="card__claim">{c.data.card.claim}</p>
             <p class="card__meta">{c.data.meta}</p>
@@ -138,27 +158,59 @@ const phone = work.filter((w) => w.data.size === 'phone');
 
   <section class="group wrap" aria-labelledby="own-title">
     <header class="group__head">
+      <p class="eyebrow">Personal projects</p>
       <h2 id="own-title">{home.groups.own.title}</h2>
       <p>{home.groups.own.lede}</p>
     </header>
 
     {
-      split.map((w) => (
-        <article class="card card--split">
-          <div class="card__copy">
-            <h3>{w.data.title}</h3>
-            <p class="card__claim">{w.data.claim}</p>
-            <p class="card__meta">{w.data.meta}</p>
-            <p class="card__links">
-              <a class="go" href={`/work/${w.id}`}>See how it works<span class="sr">: {w.data.title}</span></a>
-              {w.data.links[0] && (
-                <a class="go go--out" href={w.data.links[0].href} rel="noopener">{w.data.links[0].label}<span class="sr">: {w.data.title}</span></a>
-              )}
-            </p>
-          </div>
-          <Figure figure={w.data.cardImage ?? w.data.image!} sizes="(min-width: 60rem) 64vw, 92vw" />
-        </article>
-      ))
+      split.map((w) =>
+        featured.has(w.id) ? (
+          <article class="card card--lead card--featured">
+            <div class="card__copy">
+              <p class="card__num" aria-hidden="true">{num.get(w.id)}</p>
+              <h3>{w.data.title}</h3>
+              <div>
+                <p class="card__claim">{w.data.claim}</p>
+                <p class="card__meta">{w.data.meta}</p>
+                <p class="card__links">
+                  <a class="go" href={`/work/${w.id}`}>See how it works<span class="sr">: {w.data.title}</span></a>
+                  {w.data.links[0] && (
+                    <a class="go go--out" href={w.data.links[0].href} rel="noopener">{w.data.links[0].label}<span class="sr">: {w.data.title}</span></a>
+                  )}
+                </p>
+              </div>
+            </div>
+            <Figure figure={w.data.cardImage ?? w.data.image!} sizes="(min-width: 108rem) 100rem, 92vw" />
+            {w.data.stats && (
+              <dl class="stats">
+                {w.data.stats.map((s) => (
+                  <div>
+                    <dd class="stats__value">{s.value}</dd>
+                    <dt class="stats__label">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </article>
+        ) : (
+          <article class="card card--split">
+            <div class="card__copy">
+              <p class="card__num" aria-hidden="true">{num.get(w.id)}</p>
+              <h3>{w.data.title}</h3>
+              <p class="card__claim">{w.data.claim}</p>
+              <p class="card__meta">{w.data.meta}</p>
+              <p class="card__links">
+                <a class="go" href={`/work/${w.id}`}>See how it works<span class="sr">: {w.data.title}</span></a>
+                {w.data.links[0] && (
+                  <a class="go go--out" href={w.data.links[0].href} rel="noopener">{w.data.links[0].label}<span class="sr">: {w.data.title}</span></a>
+                )}
+              </p>
+            </div>
+            <Figure figure={w.data.cardImage ?? w.data.image!} sizes="(min-width: 60rem) 64vw, 92vw" />
+          </article>
+        ),
+      )
     }
 
     <div class="pair">
@@ -166,6 +218,7 @@ const phone = work.filter((w) => w.data.size === 'phone');
         phone.map((w) => (
           <article class="card card--phone">
             <div class="card__copy">
+              <p class="card__num" aria-hidden="true">{num.get(w.id)}</p>
               <h3>{w.data.title}</h3>
               <p class="card__claim">{w.data.claim}</p>
               <p class="card__meta">{w.data.meta}</p>
@@ -183,7 +236,7 @@ const phone = work.filter((w) => w.data.size === 'phone');
     </div>
   </section>
 
-  <section class="group wrap" id="build" aria-labelledby="build-title">
+  <section class="group group--band band wrap" id="build" aria-labelledby="build-title">
     <header class="group__head">
       <h2 id="build-title">How I build</h2>
       <p>{home.build.lede}</p>
@@ -212,6 +265,7 @@ const phone = work.filter((w) => w.data.size === 'phone');
 
   <section class="group wrap" id="agents" aria-labelledby="agents-title">
     <header class="group__head">
+      <p class="eyebrow">Agents</p>
       <h2 id="agents-title">{home.autonomy.title}</h2>
       <p>{home.autonomy.lede}</p>
     </header>
@@ -235,7 +289,7 @@ const phone = work.filter((w) => w.data.size === 'phone');
     </ol>
   </section>
 
-  <section class="group wrap" id="career" aria-labelledby="career-title">
+  <section class="group group--band band wrap" id="career" aria-labelledby="career-title">
     <header class="group__head">
       <h2 id="career-title">Career</h2>
     </header>

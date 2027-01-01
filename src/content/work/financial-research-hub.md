@@ -154,6 +154,13 @@ shots:
       where it gains and red where it loses.
     caption: Profit or loss for every price and date. Option prices are modeled in the demo.
 
+stats:
+  - value: "135"
+    label: cases in the setup score's two-year test
+  - value: 4.3%
+    label: average gain after 20 days, top score range
+  - value: 3.7%
+    label: average gain after 20 days, bottom score range
 autonomy:
   title: It runs itself, and my agents read it
   paragraphs:

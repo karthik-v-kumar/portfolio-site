@@ -20,6 +20,7 @@ const full = '(min-width: 108rem) 100rem, 92vw';
   <div class:list={{ 'page__top--phone': phone }}>
     <header class="page__head">
       <a class="back" href="/#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="eyebrow eyebrow--page">{w.size === 'lead' || w.size === 'half' ? 'Work' : 'Personal projects'}</p>
       <h1 class="page__title">{w.title}</h1>
       <p class="page__claim">{w.claim}</p>
       <p class="page__meta">{w.meta}</p>
@@ -38,12 +39,23 @@ const full = '(min-width: 108rem) 100rem, 92vw';
     {phone && <Story w={w} />}
   </div>
 
+  {w.stats && (
+    <dl class="stats stats--page">
+      {w.stats.map((s) => (
+        <div>
+          <dd class="stats__value">{s.value}</dd>
+          <dt class="stats__label">{s.label}</dt>
+        </div>
+      ))}
+    </dl>
+  )}
+
   {!phone && <Story w={w} />}
 
   {
     w.flow && (
-      <section class="part part--wide">
-        <h2>How the work moves</h2>
+      <section class="part part--wide part--band band">
+        <h2><span class="eyebrow">Process</span>How the work moves</h2>
         <Flow flow={w.flow} />
       </section>
     )
@@ -52,7 +64,7 @@ const full = '(min-width: 108rem) 100rem, 92vw';
   {
     w.detail && (
       <section class="part part--wide">
-        <h2>{w.detail.title}</h2>
+        <h2><span class="eyebrow">Deep dive</span>{w.detail.title}</h2>
         <div class="prose"><p>{w.detail.lede}</p></div>
         {w.detail.items && (
           <ol class="layers">
@@ -90,8 +102,8 @@ const full = '(min-width: 108rem) 100rem, 92vw';
 
   {
     w.features.length > 0 && (
-      <section class="part part--wide">
-        <h2>{w.featuresTitle}</h2>
+      <section class="part part--wide part--band band">
+        <h2><span class="eyebrow">Features</span>{w.featuresTitle}</h2>
         {w.shots.length > 0 && (
           <div class:list={['shots', { 'shots--phone': phone }]}>
             {w.shots.map((s) => (
@@ -114,7 +126,7 @@ const full = '(min-width: 108rem) 100rem, 92vw';
   {
     w.autonomy && (
       <section class="part">
-        <h2>{w.autonomy.title}</h2>
+        <h2><span class="eyebrow">Autonomy</span>{w.autonomy.title}</h2>
         <div class="prose">
           {w.autonomy.paragraphs.map((para) => <p>{para}</p>)}
         </div>

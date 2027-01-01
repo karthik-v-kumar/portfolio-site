@@ -14,12 +14,13 @@ const c = entry.data;
 <article class="page wrap">
   <header class="page__head">
     <a class="back" href="/#work"><span aria-hidden="true">←</span> All work</a>
+    <p class="eyebrow eyebrow--page">Work</p>
     <h1 class="page__title page__title--long">{c.title}</h1>
     <p class="page__claim">{c.summary}</p>
     <p class="page__meta">{c.role} {c.timeframe}.</p>
   </header>
 
-  <section class="numbers" aria-label={c.metricsLabel ?? 'Results'}>
+  <section class="numbers band" aria-label={c.metricsLabel ?? 'Results'}>
     {c.metricsLabel && <h2 class="numbers__title">{c.metricsLabel}</h2>}
     <dl class:list={{ 'numbers--three': c.metrics.length === 3 }}>
       {
@@ -39,7 +40,7 @@ const c = entry.data;
     <div class="prose">{c.why.map((para) => <p>{para}</p>)}</div>
   </section>
 
-  <section class="part part--wide">
+  <section class="part part--wide part--band band">
     <h2>What I built</h2>
     <div class="prose"><p>{c.builtIntro}</p></div>
     <Flow flow={c.flow} />

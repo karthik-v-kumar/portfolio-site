@@ -101,6 +101,11 @@ const work = defineCollection({
       shots: z.array(figure(image)).default([]),
       // How the thing runs on its own, and how AI agents connect to it.
       autonomy: z.object({ title: z.string(), paragraphs: z.array(z.string()) }).optional(),
+      // Verified headline numbers, shown as a stat strip. Every value must
+      // already be stated on the project's own page.
+      stats: z
+        .array(z.object({ value: z.string(), label: z.string() }))
+        .optional(),
     }),
 });
 

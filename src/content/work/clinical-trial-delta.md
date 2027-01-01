@@ -116,6 +116,13 @@ detail:
       AI must decline, 13 trial summaries, and 9 eligibility checklists.
     caption: The public AI checks page. Any case opens to show what the AI was given, what it wrote, and what was expected.
 
+stats:
+  - value: 6,000+
+    label: trials compared every day
+  - value: "886"
+    label: changes recorded by Dec 28, 2026
+  - value: "240"
+    label: automated tests on the data pipeline
 featuresTitle: What people can do with it
 features:
   - name: Find a trial
