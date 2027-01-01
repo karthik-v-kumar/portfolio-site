@@ -31,10 +31,11 @@ why:
   paragraphs:
     - >-
       ClinicalTrials.gov shows a trial as it stands today. Sponsors can edit a
-      record at any time, and the registry keeps no visible history of the
-      edits, so an important change can sit unnoticed for months. I built
-      Clinical Trial Delta to compare each record against its previous version
-      and surface what changed. These are the edits worth surfacing:
+      record at any time. ClinicalTrials.gov archives the earlier versions, but
+      it does not highlight what changed between them, so spotting an important
+      edit means comparing versions line by line yourself. I built Clinical
+      Trial Delta to run that comparison automatically and surface the edits
+      that matter. These are the edits worth surfacing:
   table:
     columns: ["Change", "What it usually means"]
     rows:
