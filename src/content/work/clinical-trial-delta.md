@@ -30,31 +30,41 @@ why:
   title: Why a change matters
   paragraphs:
     - >-
-      ClinicalTrials.gov tells you what a trial looks like today. It doesn't
-      tell you what changed yesterday — and the change is usually the story.
-      The registry is public and authoritative, but sponsors edit it quietly,
-      and each kind of edit means something. The data was never the missing
-      piece. Change detection was.
-    - >-
-      An enrollment target cut from 1,200 to 400 can mean recruitment trouble,
-      a redesign, or a quiet retreat — an early warning months before any press
-      release, if one ever comes. A primary endpoint swapped mid-trial is one
-      of the most scrutinized moves in drug development. A completion date
-      slipping moves the readout everyone is planning around. A trial suspended
-      or terminated can strand the patients enrolled in it. Eligibility widened
-      or narrowed opens or closes the door for specific patients, and sites
-      added or removed move access closer to them or farther away. Results
-      posted to the registry are legally required for many trials, and often
-      land before any publication.
-    - >-
-      Four groups plan around those changes. Patients, watching for a site that
-      opened nearby, an eligibility change that now includes them, or a
-      suspension. Caregivers, tracking a loved one's trial without re-reading
-      the registry record every week. Clinicians and investigators, referring
-      patients into trials whose criteria just changed, and benchmarking
-      competing trials. And financial investors, whose catalyst calendars
-      update themselves — and who would rather meet an endpoint swap in a
-      change log than on an earnings call.
+      ClinicalTrials.gov shows a trial as it stands today. Sponsors can edit a
+      record at any time, and the registry keeps no visible history of the
+      edits, so an important change can sit unnoticed for months. I built
+      Clinical Trial Delta to compare each record against its previous version
+      and surface what changed. These are the edits worth surfacing:
+  table:
+    columns: ["Change", "What it usually means"]
+    rows:
+      - ["Enrollment target cut (e.g., 1,200 → 400)", "Recruitment is behind plan, the design is being reworked, or the program is being scaled back — often months before the sponsor says anything publicly"]
+      - ["Primary endpoint changed mid-trial", "One of the most scrutinized edits in drug development; it can mean the original endpoint was not trending well"]
+      - ["Completion date pushed out", "The readout moves, and with it every plan built around that date"]
+      - ["Trial suspended or terminated", "Patients already enrolled are directly affected, and it can point to a safety problem"]
+      - ["Eligibility widened or narrowed", "Patients who did not qualify before now do, or the reverse"]
+      - ["Sites added or removed", "Access moves closer to a patient, or farther away"]
+      - ["Results posted", "Legally required for many trials, and often on the registry before any journal publication"]
+  list:
+    title: Who this is useful for
+    items:
+      - name: Patients
+        text: >-
+          a site opened near them, eligibility changed in their favor, or a
+          trial they were counting on was suspended.
+      - name: Caregivers
+        text: >-
+          following a family member's trial without re-reading the full registry
+          record every week.
+      - name: Clinicians and investigators
+        text: >-
+          referring patients into trials whose criteria just changed, and
+          comparing a trial's design against competing trials.
+      - name: Investors
+        text: >-
+          timelines and readout dates that update from the registry itself, plus
+          early signs of trouble, like an endpoint change or an enrollment cut,
+          before a company addresses them on an earnings call.
 
 problem: >-
   ClinicalTrials.gov shows how a record changed one study at a time, on that

@@ -45,7 +45,19 @@ const work = defineCollection({
       cardImage: figure(image).optional(),
       points: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),
       // Why the thing exists, before the problem it solves.
-      why: z.object({ title: z.string(), paragraphs: z.array(z.string()) }).optional(),
+      why: z
+        .object({
+          title: z.string(),
+          paragraphs: z.array(z.string()),
+          table: z
+            .object({
+              columns: z.tuple([z.string(), z.string()]),
+              rows: z.array(z.tuple([z.string(), z.string()])),
+            })
+            .optional(),
+          list: z.object({ title: z.string(), items: z.array(named) }).optional(),
+        })
+        .optional(),
       problem: z.string(),
       howItWorks: z.array(z.string()),
       // A closing line, such as an invitation to talk.

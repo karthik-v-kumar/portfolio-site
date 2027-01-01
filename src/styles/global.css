@@ -908,6 +908,29 @@ a {
   padding-right: 0;
 }
 
+.results--meaning {
+  margin-top: 2rem;
+}
+
+.results--meaning td {
+  width: 60%;
+}
+
+.why-list {
+  margin-top: 2.25rem;
+}
+
+.why-list li {
+  margin-top: 0.625rem;
+  color: var(--ink-2);
+  max-width: 40em;
+}
+
+.why-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .next {
   margin-top: var(--section);
   border-block: 1px solid var(--rule-strong);

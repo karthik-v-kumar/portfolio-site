@@ -13,8 +13,40 @@ const { w } = Astro.props;
     w.why && (
       <section class="part">
         <h2>{w.why.title}</h2>
-        <div class="prose">
-          {w.why.paragraphs.map((para) => <p>{para}</p>)}
+        <div>
+          <div class="prose">
+            {w.why.paragraphs.map((para) => <p>{para}</p>)}
+          </div>
+          {w.why.table && (
+            <table class="results results--meaning">
+              <thead>
+                <tr>
+                  <th scope="col">{w.why.table.columns[0]}</th>
+                  <th scope="col">{w.why.table.columns[1]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {w.why.table.rows.map(([k, v]) => (
+                  <tr>
+                    <th scope="row">{k}</th>
+                    <td>{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {w.why.list && (
+            <div class="why-list">
+              <h3>{w.why.list.title}</h3>
+              <ul>
+                {w.why.list.items.map((i) => (
+                  <li>
+                    <strong>{i.name}</strong> — {i.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
     )
