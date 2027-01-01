@@ -162,4 +162,11 @@ shots:
       The GLP-1 and obesity page. Each trial is one dot, grouped by phase: 260
       recruiting now, 109 not open yet, 769 closed or finished.
     caption: The GLP-1 and obesity page. Each dot is one trial.
+  - src: ../../assets/work/clinical-trial-delta-trial.webp
+    phone: ../../assets/work/clinical-trial-delta-trial-phone.webp
+    alt: >-
+      Who can join, on the page for one trial, a Phase 1 obesity study run by
+      Eli Lilly: an age bar from 18 to 65 years, six requirements listed with
+      checks, and eighteen rules that rule someone out.
+    caption: One trial's page. Who can join, laid out as two checklists.
 ---
