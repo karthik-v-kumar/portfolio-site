@@ -1,0 +1,14 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const { sent } = (await getEntry('site', 'home'))!.data.contact;
+---
+
+<Base title={sent.title} form={false} noindex>
+  <section class="page__head wrap">
+    <h1 class="page__title page__title--long">{sent.title}</h1>
+    <p class="page__claim">{sent.line}</p>
+    <div class="actions"><a class="btn btn--main" href="/#work">{sent.cta}</a></div>
+  </section>
+</Base>

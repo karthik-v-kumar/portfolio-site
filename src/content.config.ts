@@ -196,7 +196,23 @@ const site = defineCollection({
       }),
     ),
     education: z.string(),
-    contact: z.object({ line: z.string() }),
+    contact: z.object({
+      line: z.string(),
+      intro: z.string(),
+      form: z.object({
+        name: z.string(),
+        email: z.string(),
+        message: z.string(),
+        trap: z.string(),
+        send: z.string(),
+      }),
+      sent: z.object({ title: z.string(), line: z.string(), cta: z.string() }),
+      // The reasons api/contact.js can give.
+      notSent: z.object({
+        title: z.string(),
+        reasons: z.object({ check: z.string(), spam: z.string(), failed: z.string() }),
+      }),
+    }),
     notFound: z.object({ title: z.string(), line: z.string(), cta: z.string() }),
   }),
 });

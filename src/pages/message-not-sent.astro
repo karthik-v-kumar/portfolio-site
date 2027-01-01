@@ -1,0 +1,17 @@
+---
+// api/contact.js answers with this page when a message didn't go out. It shows
+// the reason that applies and puts what the person typed back in the form.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const { notSent } = (await getEntry('site', 'home'))!.data.contact;
+---
+
+<Base title={notSent.title} form={false} noindex>
+  <section class="page__head wrap">
+    <h1 class="page__title page__title--long">{notSent.title}</h1>
+    {Object.entries(notSent.reasons).map(([reason, text]) => <p class="page__claim" data-reason={reason} hidden>{text}</p>)}
+    <ContactForm />
+  </section>
+</Base>

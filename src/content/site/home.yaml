@@ -118,6 +118,23 @@ education: MBA and MS in Marketing, UT Dallas (2023). BS in Biological Sciences,
 
 contact:
   line: I welcome conversations with founders and teams building AI for life sciences.
+  intro: You can write to me here, and your message will go straight to my email inbox. You can also reach me on LinkedIn.
+  form:
+    name: Your name
+    email: Your email address
+    message: Your message
+    trap: Leave this field empty
+    send: Send message
+  sent:
+    title: Your message was sent
+    line: Thank you for writing to me. Your message is on its way to my inbox.
+    cta: Back to my work
+  notSent:
+    title: Your message was not sent
+    reasons:
+      check: Please check your name, email address, and message below, and then send the form again.
+      spam: The spam filter on this site stopped your message by mistake. Please send it again below.
+      failed: Something went wrong on this site, and your message did not reach me. You can send it again below, or you can message me on LinkedIn.
 
 notFound:
   title: Page not found

@@ -1,0 +1,30 @@
+---
+// Posts to api/contact.js, which answers with a page, so the form needs no
+// script. That function finds these fields by their name attributes when it has
+// to give a message back.
+import { getEntry } from 'astro:content';
+import { LIMITS } from '../lib/contact.js';
+
+const { form } = (await getEntry('site', 'home'))!.data.contact;
+---
+
+<form class="form card" action="/api/contact" method="post">
+  <p class="field">
+    <label for="contact-name">{form.name}</label>
+    <input id="contact-name" name="name" type="text" autocomplete="name" maxlength={LIMITS.name} required />
+  </p>
+  <p class="field">
+    <label for="contact-email">{form.email}</label>
+    <input id="contact-email" name="email" type="email" autocomplete="email" maxlength={LIMITS.email} required />
+  </p>
+  <p class="field field--wide">
+    <label for="contact-message">{form.message}</label>
+    <textarea id="contact-message" name="message" rows="6" maxlength={LIMITS.message} required></textarea>
+  </p>
+  {/* Nobody can see this one, so only a program that fills in every field will. */}
+  <p class="sr" aria-hidden="true">
+    <label for="contact-subject">{form.trap}</label>
+    <input id="contact-subject" name="subject" type="text" tabindex="-1" autocomplete="off" />
+  </p>
+  <button class="btn btn--main">{form.send}</button>
+</form>

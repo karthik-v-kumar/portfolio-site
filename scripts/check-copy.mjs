@@ -19,6 +19,9 @@ async function* html(dir) {
 // The employer is named in the career block only, never on a product page.
 const WORK_ONLY = ['amgen', 'citeline', 'trialtrove'];
 
+// Karthik's email address is never public. The contact form is how people write to it.
+const ADDRESS = /mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/;
+
 let failed = false;
 for await (const file of html('dist')) {
   const text = (await readFile(file, 'utf8')).toLowerCase();
@@ -28,6 +31,10 @@ for await (const file of html('dist')) {
       console.error(`${file}: contains "${word}"`);
       failed = true;
     }
+  }
+  if (ADDRESS.test(text)) {
+    console.error(`${file}: contains an email address`);
+    failed = true;
   }
 }
 if (failed) process.exit(1);
