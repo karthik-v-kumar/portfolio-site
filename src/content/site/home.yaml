@@ -53,6 +53,32 @@ build:
     - AI writing is checked against its source. In Clinical Trial Delta, a summary isn’t published if the phase, sponsor, enrollment, or status is wrong.
     - Public demos never show my own data.
 
+autonomy:
+  title: Built to run, built for agents
+  lede: The pattern behind the projects above.
+  blocks:
+    - name: It runs without me
+      text: >-
+        Clinical Trial Delta compares more than 6,000 trials every day and
+        publishes only what passes its checks. The research hub's pipeline
+        keeps its own schedule. The medical insights platform delivers its
+        digests on one. Software that needs its builder every day isn't
+        finished.
+    - name: Agents connect through APIs, not screens
+      text: >-
+        Every app exposes its data and its computed results through a backend
+        API. My agents read the financial plan's tax figures from the API, not
+        from the chart, update the research data, and check the grocery lists —
+        the same numbers a person sees, through a door built for agents.
+    - name: Agents act within rules
+      text: >-
+        Approval gates where a mistake costs something real: a Trip Hub plan
+        change waits for a person. Source checks where a wrong fact costs
+        trust: a Clinical Trial Delta summary is verified before it publishes.
+        Ground truth where a decision matters: committee members confirmed
+        whether the drug-advancement agents' flags were real. And public demos
+        that can never show my real data.
+
 # Newest first.
 career:
   - role: Senior Manager, Digital Product Management

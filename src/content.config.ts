@@ -136,6 +136,11 @@ const site = defineCollection({
       rulesTitle: z.string(),
       rules: z.array(z.string()),
     }),
+    autonomy: z.object({
+      title: z.string(),
+      lede: z.string(),
+      blocks: z.array(named),
+    }),
     career: z.array(
       z.object({
         role: z.string(),
