@@ -1,7 +1,7 @@
 ---
-# Facts from the private repo and its public demo, Dec 29, 2026. The demo runs
-# under a neutral name: the old product name must not appear on this site
-# (BUILD_BRIEF.md §6).
+# Facts from the private repo and its public demo, Dec 29, 2026, and the build
+# records through Dec 31, 2026. The demo runs under a neutral name: the old
+# product name must not appear on this site (BUILD_BRIEF.md §6).
 order: 5
 group: own
 size: split
@@ -32,6 +32,20 @@ cardImage:
     today’s price of $286.10, blended into a fair value of $220 to $363.
   caption: What one stock may be worth, by five methods. The dashed line is its price on Dec 29, 2026.
 
+why:
+  title: Why it exists
+  paragraphs:
+    - >-
+      I do my own research, and I stopped trusting two things: tools that hand
+      you a number with no way to see where it came from, and my own memory of
+      why I liked a stock three weeks earlier. A score I can't trace back to
+      its inputs is someone else's opinion with better formatting.
+    - >-
+      So the discipline lives here instead of in my head. What a stock may be
+      worth, by several methods at once. Whether the setup is timely. And what
+      is about to happen to it. Every figure can be traced to the inputs it came
+      from.
+
 problem: >-
   Deciding whether a stock is worth buying after a fall means checking upcoming
   events, the company’s finances, the price chart, and what other investors are
@@ -40,13 +54,60 @@ howItWorks:
   - >-
     A data pipeline fetches prices, company financials, economic releases, and
     news, then computes every score and valuation. The site shows the results.
+    The site's own timer starts the full update early each morning, and a
+    backup run steps in if nothing has landed for 12 hours.
   - >-
     Fair value is never a single number. Several valuation methods each give a
     price range, and the app blends them into a base case with a high and a low
     case. It shows how much each method counts and which one leans high or low.
   - >-
+    Short-term trade signals run as their own layer, on purpose. They are held
+    for days to weeks, and they never feed the setup score or the fair value —
+    a signal about timing shouldn't quietly change what a stock is worth.
+  - >-
     When a number is old, missing, or doesn’t look right, the page says so next
     to the number.
+
+detail:
+  title: What broke, and what it taught the build
+  lede: >-
+    Four failures from building this, and the rule each one left behind.
+  items:
+    - name: A run that wipes its own outputs is a failure
+      text: >-
+        An audit found that full runs had been silently zeroing the setup
+        scores for days. A data source timed out, and the pipeline reported
+        success anyway. The pipeline now has to prove its outputs survived a
+        run before the run counts as done.
+    - name: Fair value was quietly wrong
+      text: >-
+        The “trailing twelve months” cash flow behind most valuations turned
+        out to be 15 to 21 months of year-to-date figures stitched together.
+        Fixed at the source, in the data layer, not patched over in the display.
+    - name: New work that never reached the page
+      text: >-
+        New valuation methods shipped and ran fine, and never appeared on the
+        site, because the layer that writes the data only accepts an explicit
+        list of keys. The list is now part of the change: add an output, update
+        the list in the same pass.
+    - name: A stock split broke a share count
+      text: >-
+        One split flowed through as a wrong share count and distorted a
+        valuation. Caught in review and fixed in the data layer, where the
+        count is computed.
+  note: >-
+    The setup score grades itself, in public. The two-year test below says the
+    top score range barely beat the bottom — so the site tells visitors to use
+    the score as a checklist, not a ranking.
+  shot:
+    src: ../../assets/work/research-hub-backtest.webp
+    phone: ../../assets/work/research-hub-backtest-phone.webp
+    alt: >-
+      The setup score’s two-year test: average gains 20 and 60 trading days
+      later for three score ranges. The top range gained 4.3% after 20 days
+      against 3.7% for the bottom range, on 135 cases, with a note that the gap
+      is too small to rank stocks by. Computed Dec 31, 2026.
+    caption: The two-year test of the setup score, shown on the watchlist itself.
 
 featuresTitle: What it covers
 features:
@@ -87,10 +148,41 @@ shots:
       Valuation panel for one stock: five methods drawn as price ranges against
       today’s price of $286.10, blended into a fair value of $220 to $363.
     caption: Fair value, as ranges against today’s price.
+  - src: ../../assets/work/research-hub-ticker.webp
+    phone: ../../assets/work/research-hub-ticker-phone.webp
+    alt: >-
+      One stock’s page for NVIDIA: fair value of $88, from $71 bear to $106 bull,
+      against a price of $136.67; a six-month chart with moving averages and
+      RSI; the setup read — 43% below the 52-week high, basing, weak momentum —
+      and recent headlines. Data as of Dec 31, 2026.
+    caption: One stock’s page — value, chart, setup, and news in one place. Dec 31, 2026.
+  - src: ../../assets/work/research-hub-calendar.webp
+    phone: ../../assets/work/research-hub-calendar-phone.webp
+    alt: >-
+      The catalyst calendar for January 2027: earnings for companies on the
+      watchlist and economic releases — CPI, PPI, a Federal Reserve decision,
+      jobs reports — on one month grid. Data as of Dec 31, 2026.
+    caption: Earnings and economic releases for the weeks ahead. January 2027.
   - src: ../../assets/work/research-hub-profit-loss.webp
     phone: ../../assets/work/research-hub-profit-loss-phone.webp
     alt: >-
       Profit and loss table for an options trade, by stock price and date, green
       where it gains and red where it loses.
     caption: Profit or loss for every price and date. Option prices are modeled in the demo.
+
+autonomy:
+  title: It runs itself, and my agents read it
+  paragraphs:
+    - >-
+      The pipeline refreshes on its own schedule, early every morning, with a
+      backup that steps in if an update doesn't land. Nobody has to remember to
+      run it, and a missed run doesn't stay missed.
+    - >-
+      My AI agents read the same per-ticker data through the app's backend —
+      scores, valuations, catalysts — and brief me from it. The site is the
+      product and the data source at once: what I read in the morning is what
+      it computed overnight.
+    - >-
+      The demo linked above is a frozen snapshot with sample data. The live
+      version updates every morning without me touching it.
 ---

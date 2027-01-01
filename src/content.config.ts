@@ -44,6 +44,8 @@ const work = defineCollection({
       // Shown on the home page instead of `image`, where another screen says more.
       cardImage: figure(image).optional(),
       points: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),
+      // Why the thing exists, before the problem it solves.
+      why: z.object({ title: z.string(), paragraphs: z.array(z.string()) }).optional(),
       problem: z.string(),
       howItWorks: z.array(z.string()),
       // A closing line, such as an invitation to talk.
@@ -62,6 +64,8 @@ const work = defineCollection({
       featuresTitle: z.string().optional(),
       features: z.array(named).default([]),
       shots: z.array(figure(image)).default([]),
+      // How the thing runs on its own, and how AI agents connect to it.
+      autonomy: z.object({ title: z.string(), paragraphs: z.array(z.string()) }).optional(),
     }),
 });
 

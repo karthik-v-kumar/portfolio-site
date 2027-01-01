@@ -81,5 +81,16 @@ const full = '(min-width: 108rem) 100rem, 92vw';
     )
   }
 
+  {
+    w.autonomy && (
+      <section class="part">
+        <h2>{w.autonomy.title}</h2>
+        <div class="prose">
+          {w.autonomy.paragraphs.map((para) => <p>{para}</p>)}
+        </div>
+      </section>
+    )
+  }
+
   <NextProject id={entry.id} />
 </article>

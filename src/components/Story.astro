@@ -9,6 +9,17 @@ const { w } = Astro.props;
 ---
 
 <div class="story">
+  {
+    w.why && (
+      <section class="part">
+        <h2>{w.why.title}</h2>
+        <div class="prose">
+          {w.why.paragraphs.map((para) => <p>{para}</p>)}
+        </div>
+      </section>
+    )
+  }
+
   <section class="part">
     <h2>The problem</h2>
     <div class="prose"><p>{w.problem}</p></div>
