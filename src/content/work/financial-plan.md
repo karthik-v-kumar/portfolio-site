@@ -24,7 +24,7 @@ image:
     Financial Planning dashboard with fictional data: net income, savings rate,
     a bar showing where every dollar goes, and a red panel saying seven card
     credits worth $635 close in two days.
-  caption: The dashboard, in the public demo. All figures are fictional.
+  caption: The dashboard, in the public demo. All figures are fictional. Dec 31, 2026.
 
 why:
   title: Why it exists
@@ -106,7 +106,7 @@ detail:
       read your financial plan through a secure key. An agent can only make
       changes if you allow edits, and every change it makes is listed below with
       an undo.” Below it, a name field and a Generate key button.
-    caption: The Agent API panel, in the public demo. Every agent change is listed in the app, with an undo.
+    caption: The Agent API panel, in the public demo. Every agent change is listed in the app, with an undo. Dec 31, 2026.
 
 featuresTitle: What it covers
 features:
@@ -148,7 +148,7 @@ shots:
     alt: >-
       Tax planning tab with fictional data: projected federal and California
       refunds, and a slider showing the tax effect of selling an investment.
-    caption: The tax tab, with a slider for pricing a sale before you make it.
+    caption: The tax tab, with a slider for pricing a sale before you make it. Public demo, Dec 31, 2026.
   - src: ../../assets/work/financial-planning-cards.webp
     phone: ../../assets/work/financial-planning-cards-phone.webp
     alt: >-
@@ -156,7 +156,7 @@ shots:
       the current windows, none missed, and the credits closing soonest with
       the days left on each — a $20 streaming credit with 30 days left at the
       top. The two cards are fictional.
-    caption: Card benefits — what is open now, and what closes soonest. Fictional cards.
+    caption: Card benefits — what is open now, and what closes soonest. Fictional cards. Dec 31, 2026.
   - src: ../../assets/work/financial-planning-networth.webp
     phone: ../../assets/work/financial-planning-networth-phone.webp
     alt: >-
@@ -164,13 +164,13 @@ shots:
       since the last entry, a chart rising from about $410,000 across 2025 and
       2026, and the accounts and assets the total is made of. All figures are
       fictional.
-    caption: Net worth over time, and what it is made of. Fictional figures.
+    caption: Net worth over time, and what it is made of. Fictional figures. Dec 31, 2026.
   - src: ../../assets/work/financial-planning-cash-flow.webp
     phone: ../../assets/work/financial-planning-cash-flow-phone.webp
     alt: >-
       Flow diagram with fictional data: monthly gross pay of $23,167 splitting
       into take-home pay, 401k, and taxes, then into the parts of the budget.
-    caption: Where gross pay goes, from the paycheck to each part of the budget.
+    caption: Where gross pay goes, from the paycheck to each part of the budget. Public demo, Dec 31, 2026.
 
 autonomy:
   title: My agents work in this app

@@ -83,13 +83,13 @@ shots:
     alt: >-
       The page for Upbound Group: ten people bought $2.2 million of the stock in 90
       days and nobody sold, with each trade drawn as a dot by date and price.
-    caption: One stock, by date and price.
+    caption: One stock, by date and price. Filings from the 90 days to Dec 28, 2026.
   - src: ../../assets/work/insider-trades-funds.webp
     phone: ../../assets/work/insider-trades-funds-phone.webp
     alt: >-
       The Funds page, headed “13 stocks were bought by three or more of 15 big
       funds”, with one dot for each fund and the names of the buyers.
-    caption: Funds, with one dot for each fund.
+    caption: Funds, with one dot for each fund. Filings for the quarter that ended Sep 30, 2026.
 
 autonomy:
   title: Machines read everything; people see the pattern
