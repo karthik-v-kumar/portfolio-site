@@ -41,10 +41,18 @@ why:
     case averaged about 2.3 review cycles before a decision, because reviewers kept
     finding gaps that sent the case back. Each cycle added time to the decision
     and pulled teams away from the science.
+  - >-
+    Each cycle costs more than time. It is senior scientists re-litigating
+    completeness instead of judging the science — and a weak candidate that
+    advances slowly still consumes the slot a stronger one needed. The agents
+    exist to move the argument earlier, while the case is still cheap to
+    change.
 
 builtIntro: >-
   Two AI agents that work before the decision review, so issues are caught
-  before the case reaches reviewers.
+  before the case reaches reviewers. The proof of concept ran against the
+  targets above; its results informed the next phase, and I am glad to share
+  details in conversation.
 built:
   - name: Readiness agent
     text: >-
@@ -127,7 +135,10 @@ drove:
 card:
   claim: >-
     I designed two AI agents to help teams decide sooner whether a drug candidate
-    should move past Phase 1, and led the 12-week proof of concept.
+    should move past Phase 1, and led the 12-week proof of concept. Stakeholders
+    had asked for an agent; I took them back to the problem and found the real
+    cost was the rework loop — cases bouncing back from reviewers, about 2.3
+    times each.
   agents:
     - name: Readiness agent
       text: Checks that a case is complete before it goes to reviewers.

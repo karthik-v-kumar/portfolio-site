@@ -64,4 +64,16 @@ shots:
   - src: ../../assets/work/stocked-filters.webp
     alt: The Filters tab, with a fridge water filter due in 4 days and no spare on the shelf.
     caption: Filters, with spares on hand.
+
+autonomy:
+  title: The first of my apps an agent could use
+  paragraphs:
+    - >-
+      Stocked got an agent API in September 2026 — the first of my apps to have
+      one, and the template the financial planner's API later followed. My agent
+      adds and checks items on the shared Costco, Whole Foods, and Trader Joe's
+      lists, and reads the pantry state, in conversation.
+    - >-
+      Pantry levels and upkeep cycles — furnace and fridge filters, with spares
+      counted — keep themselves current without anyone logging them by hand.
 ---

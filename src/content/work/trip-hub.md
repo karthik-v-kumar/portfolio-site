@@ -63,4 +63,16 @@ shots:
   - src: ../../assets/work/trip-hub-money.webp
     alt: The Money tab of a sample trip, with $2,451 planned of a $4,200 budget.
     caption: The budget against what is planned.
+
+autonomy:
+  title: An agent works here, within rules
+  paragraphs:
+    - >-
+      An agent can research a trip and propose changes to the plan — and its
+      changes wait in an inbox until someone on the trip approves them. Except
+      packing-list additions, which apply right away. The two tiers are the
+      design: auto-apply the trivial and reversible, gate the consequential.
+    - >-
+      The shared plan stays current for every traveler on the trip, with nobody
+      playing coordinator.
 ---

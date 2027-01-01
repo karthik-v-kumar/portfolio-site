@@ -10,9 +10,10 @@ title: Insider Trades
 meta: Private app, running on real public filings
 
 claim: >-
-  A tracker for the stock trades that company insiders, House members, and big
-  funds have to report. It shows which stocks several of them are buying or
-  selling at the same time.
+  Company insiders, House members, and big funds all have to file their trades
+  in public — one document at a time, in three different places, under names
+  that don't always match. This reads all of it and shows where several filers
+  move the same way: a pattern nobody catches reading filings one by one.
 
 image:
   src: ../../assets/work/insider-trades-flow.webp
@@ -89,4 +90,14 @@ shots:
       The Funds page, headed “13 stocks were bought by three or more of 15 big
       funds”, with one dot for each fund and the names of the buyers.
     caption: Funds, with one dot for each fund.
+
+autonomy:
+  title: Machines read everything; people see the pattern
+  paragraphs:
+    - >-
+      The pipeline processes public filings as they are disclosed — insider
+      transactions, congressional trades, quarterly fund positions — and
+      resolves them to the same companies and people across the three sources.
+      What reaches the screen is only the convergence: several independent
+      filers moving the same way at the same time.
 ---

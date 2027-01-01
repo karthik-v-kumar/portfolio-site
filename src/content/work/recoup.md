@@ -10,7 +10,8 @@ meta: Live demo
 
 claim: >-
   A tracker for the credits that come with premium credit cards. It shows which
-  ones are about to expire and whether the card has paid for itself.
+  ones are about to expire and whether the card has paid for itself. The credits
+  are use-it-or-lose-it; this exists so they get used.
 links:
   - label: Open the demo
     href: https://recoup-six-delta.vercel.app

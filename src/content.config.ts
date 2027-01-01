@@ -61,6 +61,23 @@ const work = defineCollection({
         .optional(),
       // A redrawn layout sketch, used where a screenshot is not allowed.
       sketch: z.object({ alt: z.string(), caption: z.string() }).optional(),
+      // A text-box flow diagram, for employer work with no screenshots.
+      flow: z
+        .object({
+          alt: z.string(),
+          caption: z.string(),
+          steps: z.array(
+            z.object({
+              label: z.string(),
+              items: z.array(z.string()),
+              agent: named.optional(),
+            }),
+          ),
+          loop: z
+            .object({ from: z.number().int(), to: z.number().int(), short: z.string(), label: z.string() })
+            .optional(),
+        })
+        .optional(),
       featuresTitle: z.string().optional(),
       features: z.array(named).default([]),
       shots: z.array(figure(image)).default([]),

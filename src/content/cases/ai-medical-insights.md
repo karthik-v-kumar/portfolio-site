@@ -59,7 +59,8 @@ built:
   - name: Agentic workflows and a metadata layer
     text: >-
       Content is tagged by product and context, so answers stay precise as the
-      data grows.
+      data grows. Agentic workflows run on top of that governed layer — agents
+      working over checked, tagged data, in a regulated setting.
   - name: Contextual filtering
     text: >-
       Users asked for a separate dashboard for each brand. What they needed was
@@ -123,7 +124,6 @@ resultsTitle: Other results
 resultsCols: [Measure, Result]
 results:
   - [Users who say their decisions are faster or more confident, 68%]
-  - [Net Promoter Score, '23']
   - [Time to onboard a new product team, About 50% shorter]
   - [Product teams onboarded in the same period, '2x, second half vs. first half of 2025']
 
@@ -131,7 +131,9 @@ card:
   claim: >-
     I took an AI platform from proof of concept to 477+ active users across
     15+ brands. Medical teams ask questions in plain language and get answers
-    drawn from 8 data sources.
+    drawn from 8 data sources. A physician conversation, a trial readout, and
+    a congress abstract only become an insight when they are in the same room —
+    that is why it is one platform, not one tool per brand.
   compare:
     title: Questions asked per month grew 5x
     rows:
@@ -140,6 +142,7 @@ card:
   facts:
     - { value: 8.4 hours, label: saved per user per month }
     - { value: 68%, label: of users say their decisions are faster or more confident }
+    - { value: '23', label: Net Promoter Score }
     - { value: About 50%, label: less time to onboard a product team }
 seo:
   title: AI Medical Insights Platform | Karthik Kumar

@@ -2,6 +2,7 @@
 // A project page: what it is and the real thing first, then the reasons.
 import type { CollectionEntry } from 'astro:content';
 import Figure from './Figure.astro';
+import Flow from './Flow.astro';
 import SiteInsightSketch from './SiteInsightSketch.astro';
 import NextProject from './NextProject.astro';
 import Story from './Story.astro';
@@ -38,6 +39,15 @@ const full = '(min-width: 108rem) 100rem, 92vw';
   </div>
 
   {!phone && <Story w={w} />}
+
+  {
+    w.flow && (
+      <section class="part part--wide">
+        <h2>How the work moves</h2>
+        <Flow flow={w.flow} />
+      </section>
+    )
+  }
 
   {
     w.detail && (
